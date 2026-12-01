@@ -1024,7 +1024,7 @@ sudo apt-get install -y runsc</div>
 
 <!-- ================= U: ADMIN CONSOLE, USERS ================= -->
 <div class="take t1" id="users"><span class="tag" style="background:#7c3aed">U · rev 16</span><h2>Admin console → Users: a live board</h2>
-<p>With everything private to one User (ADR-018), the Admin has no Projects; on this screen they invite people, see who is stuck, act on it and <b>View as</b>. The screen is a <b>board</b>: server totals on top, then a tile per User with their Assistant, credential health, Teams up and User space use against its limits. A tile with something for the Admin is outlined and says why. A tile opens the User's page as a drawer. Chosen 2026-12-01 from three variants built in the real app (a directory table, a "Needs you" split pane and this board; the prototype is kept on <span class="mono">prototype/admin-users</span>). FR-169, FR-170, FR-224, FR-241–FR-243.</p>
+<p>With everything private to one User (ADR-018), the Admin has no Projects; on this screen they invite people, see who is stuck, act on it and <b>View as</b>. The screen is a <b>board</b>: server totals on top, then a tile per User with their Assistant, credential health, Teams up and User space use against its limits. A tile with something for the Admin is outlined and says why. A tile opens the User's page as a drawer. Chosen 2026-12-01 from three variants built in the real app (a directory table, a "Needs you" split pane and this board; the prototype is kept on <span class="mono">prototype/admin-users</span>). <b>View as</b> (U2) takes over everything below the yellow bar, read-only. FR-169, FR-170, FR-224, FR-241–FR-243.</p>
 </div>
 
 <section class="view" id="um-U1">
@@ -1076,6 +1076,30 @@ sudo apt-get install -y runsc</div>
       <div class="card"><h3>History <span class="small" style="text-transform:none;letter-spacing:0">Kim sees this too</span></h3><div class="small">09:30 · User space disk at 95% of its limit<br>09:01 · Third Team spun up; warm limit reached</div></div>
     </div>
   </div></div></div>
+</section>
+
+<section class="view" id="um-U2">
+  <header><span class="num">U2</span><h2>View as Kim, read-only</h2><span class="req">FR-242</span><span class="req">FR-186</span><span class="req">FR-214</span><span class="req">FR-224</span></header>
+  <p class="look"><b>Look for:</b> the yellow bar becomes <b>Viewing as Kim Tran · read-only</b> with a clock, says Kim will see it in their history, and has <b>Stop viewing</b>. Everything below the bar is Kim's app exactly as Kim sees it. Links, tabs, filters, sort and search work. Buttons that act show a lock, text boxes are striped, and trying one says only Kim can do it. The server refuses every change and all terminal input, whatever the screen lets through. Kim's history gets one line at the start and one at the stop, with how long it lasted and how many screens were seen. No reason is asked and Kim is not told while it happens. Chosen 2026-12-01 from three variants built in the real app (this takeover, Kim's app in a framed window beside an Admin rail, and a look that needs a reason told to the User at once; the prototype is kept on <span class="mono">prototype/view-as</span>).</p>
+  <div class="scroll"><div class="frame"><div class="chrome"><i></i><i></i><i></i><span class="url">gbi.acme.internal/projects/shop-web</span></div>
+  <div style="background:#f5c84c;color:#2b2100;font:12.5px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:8px 16px;display:flex;gap:12px;align-items:center"><b>Signed in as Admin</b><span style="background:#2b2100;color:#f5c84c;padding:2px 10px;border-radius:12px;font-weight:700">Viewing as Kim Tran · read-only · 4:12</span><span style="color:#5a4800">Kim will see this in their history.</span><span class="btn sm">Stop viewing</span><span style="margin-left:auto">View as <span class="inp sel" style="padding:1px 8px;min-height:0;font-size:12px">Kim Tran</span></span></div>
+  <div class="app" style="position:relative">
+    <aside class="side"><div class="brand"><b>gb</b>go-build-it</div><a class="on">Projects</a><a>Questions</a><a>Sessions</a><a>Queue</a><a>Reviews</a><div class="sep">Organization</div><a>Archetypes</a><a>Standards</a><a>History</a><div class="sep">System</div><a>Settings</a><a>Learn</a><a>Docs</a><div class="foot">v2026.12.01.1</div></aside>
+    <div class="main">
+      <div class="topbar"><h1><span class="crumb">Projects / </span>shop-web</h1><span class="btn p" style="opacity:.45">🔒 Spin down</span><span class="search">Search, run a command…  ⌘K</span></div>
+      <div class="content">
+        <div class="row c" style="gap:8px"><span class="chip acc">Chat</span><span class="chip">Overview</span><span class="chip">Artifacts</span><span class="chip">Team</span><span class="chip">Queue</span><span class="chip">History</span></div>
+        <div class="row" style="align-items:stretch">
+          <div class="card grow"><h3>Project Manager</h3>
+            <div class="small" style="display:flex;flex-direction:column;gap:8px"><div><b>Kim</b> · Can we ship the cart fix before Friday?</div><div><b>Project Manager</b> · Yes if review passes today. Waiting on your sign-off for task 41.</div></div>
+            <div class="row c" style="margin-top:10px"><span class="inp grow" style="color:var(--m);background:repeating-linear-gradient(135deg,transparent 0 8px,rgba(245,200,76,.18) 8px 16px)">Message the Project Manager…</span><span class="btn p" style="opacity:.45">🔒 Send</span></div></div>
+          <div class="card" style="width:260px"><h3>Needs Kim</h3><div class="small">Sign off task 41 · cart total rounding</div><div class="row" style="gap:6px;margin-top:8px"><span class="btn sm" style="opacity:.45">🔒 Approve</span><span class="btn sm" style="opacity:.45">🔒 Request changes</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div style="position:absolute;top:60px;right:300px;background:#2b2100;color:#f5c84c;border-radius:8px;padding:8px 14px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.25)">🔒 Read-only: only Kim can do “Approve”.</div>
+  </div></div></div>
+  <p class="look"><b>In Kim's history:</b> <span class="mono small">10:42 · The Admin started viewing as you (read-only)</span> · <span class="mono small">10:46 · The Admin stopped viewing as you after 4:12 · 6 screens</span></p>
 </section>
 
 <!-- ================= COMPARE ================= -->
