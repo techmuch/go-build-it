@@ -123,7 +123,7 @@ table.t tr.sel td { background:var(--acc-s); }
 
 <div class="rv-bar"><span class="rv-title">go-build-it · User management <small>Take 1 chosen · dev mode and the Assistant · static mockups · Nov 20, 2026</small></span>
   <a href="index.html">← All mockups</a><span class="rv-spacer"></span>
-  <a href="#shared">Shared: sign-in</a><a href="#take1">Take 1 · Admin console ✓</a><a href="#dev">D · Dev mode &amp; the Assistant</a><a href="#wizard">W · Personal setup</a><a href="#server-setup">V · Server setup</a><a href="#first-tab">P · Project first tab</a><a href="#take2">Take 2 · Project-first</a><a href="#take3">Take 3 · Stakeholders &amp; sign-off</a><a href="#compare">Compare</a><a href="#questions">Questions</a>
+  <a href="#shared">Shared: sign-in</a><a href="#take1">Take 1 · Admin console ✓</a><a href="#dev">D · Dev mode &amp; the Assistant</a><a href="#wizard">W · Personal setup</a><a href="#server-setup">V · Server setup</a><a href="#first-tab">P · Project first tab</a><a href="#users">U · Admin console → Users</a><a href="#take2">Take 2 · Project-first</a><a href="#take3">Take 3 · Stakeholders &amp; sign-off</a><a href="#compare">Compare</a><a href="#questions">Questions</a>
 </div>
 
 <div class="rv-intro">
@@ -1020,6 +1020,62 @@ sudo apt-get install -y runsc</div>
         <div class="small muted">Spun down automatically after 30 minutes with nothing running and nobody watching (My settings). Spinning up opens the herdr workspace and starts 4 AI members, each resuming its conversation.</div>
         <div class="small" style="border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--m)">Message the Project Manager (this spins the Team up)…</div></div></div>
   </div>
+</section>
+
+<!-- ================= U: ADMIN CONSOLE, USERS ================= -->
+<div class="take t1" id="users"><span class="tag" style="background:#7c3aed">U · rev 16</span><h2>Admin console → Users: a live board</h2>
+<p>With everything private to one User (ADR-018), the Admin has no Projects; on this screen they invite people, see who is stuck, act on it and <b>View as</b>. The screen is a <b>board</b>: server totals on top, then a tile per User with their Assistant, credential health, Teams up and User space use against its limits. A tile with something for the Admin is outlined and says why. A tile opens the User's page as a drawer. Chosen 2026-12-01 from three variants built in the real app (a directory table, a "Needs you" split pane and this board; the prototype is kept on <span class="mono">prototype/admin-users</span>). FR-169, FR-170, FR-224, FR-241–FR-243.</p>
+</div>
+
+<section class="view" id="um-U1">
+  <header><span class="num">U1</span><h2>The board, with a User's drawer open</h2><span class="req">FR-169</span><span class="req">FR-170</span><span class="req">FR-242</span></header>
+  <p class="look"><b>Look for:</b> the yellow Admin bar with View as on every screen. Server totals say whether the host has room. Each tile shows use against the Server settings limits, so the User near a limit stands out without a filter. Locked, a broken sign-in and a full disk outline the tile and name the reason; only the User can fix their own sign-in, so the Admin sees it but has no button for it. Invitations are dashed tiles; deactivated Users are one line under the board; the reserved <b>admin</b> is not a tile. The drawer is the User's page: status and actions, setup and credentials (never keys), sign-in methods, User space with Override limits, live sessions and tokens (each can be ended), and the history the User also sees.</p>
+  <div class="scroll"><div class="frame"><div class="chrome"><i></i><i></i><i></i><span class="url">gbi.acme.internal/admin/users?user=kim</span></div>
+  <div style="background:#f5c84c;color:#2b2100;font:12.5px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:8px 16px;display:flex;gap:12px"><b>Signed in as Admin</b><span>· no Projects of your own</span><span style="margin-left:auto">View as <span class="inp sel" style="padding:1px 8px;min-height:0;font-size:12px">—</span></span></div>
+  <div class="app" style="position:relative">
+    <aside class="side"><div class="brand"><b>gb</b>go-build-it</div><div class="sep">Admin</div><a class="on">Users</a><a>Server settings</a><a>Archetypes</a><a>Standards</a><a>History</a><div class="sep">System</div><a>Learn</a><a>Docs</a><div class="foot">v2026.12.01.1</div></aside>
+    <div class="main">
+      <div class="topbar"><h1><span class="crumb">Admin / </span>Users</h1><span class="inp" style="width:200px;color:var(--m)">name@acme.com</span><span class="btn p">Invite</span><span class="search">Search, run a command…  ⌘K</span></div>
+      <div class="content">
+        <div class="row">
+          <div class="card grow"><div class="small muted">Signed in</div><b style="font-size:17px">3 of 4</b></div>
+          <div class="card grow"><div class="small muted">Teams up</div><b style="font-size:17px">5 warm</b></div>
+          <div class="card grow"><div class="small muted">CPU</div><b style="font-size:17px">3.6 of 16 cores</b></div>
+          <div class="card grow"><div class="small muted">Memory</div><b style="font-size:17px">7.5 of 64 GB</b></div>
+          <div class="card grow"><div class="small muted">Disk</div><b style="font-size:17px">42 of 500 GB</b></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+          <div class="card" style="border-color:var(--amb)"><div class="who"><span class="av h3">KT</span><div><b>Kim Tran</b><div class="small muted">2 min ago</div></div></div>
+            <div class="small" style="margin:8px 0">● Assistant · <span style="color:var(--grn)">●</span> Credentials · 3/6 Teams up</div>
+            <div class="small mono">CPU 1.9/2 · Mem 3.8/4 GB<br>Disk <b style="color:var(--red)">19.1/20 GB</b></div>
+            <div class="small" style="color:var(--amb);margin-top:6px">⚠ User space disk 96% of limit</div><div style="margin-top:8px"><span class="btn sm">View as</span></div></div>
+          <div class="card"><div class="who"><span class="av h1">DF</span><div><b>David Fullmer</b><div class="small muted">now</div></div></div>
+            <div class="small" style="margin:8px 0">● Assistant · <span style="color:var(--grn)">●</span> Credentials · 2/4 Teams up</div>
+            <div class="small mono">CPU 1.6/2 · Mem 3.1/4 GB<br>Disk 11.2/20 GB</div><div style="margin-top:8px"><span class="btn sm">View as</span></div></div>
+          <div class="card" style="border-color:var(--red)"><div class="who"><span class="av h2">MO</span><div><b>Maria Okafor</b><div class="small muted">14 min ago</div></div></div>
+            <div class="small" style="margin:8px 0">○ Assistant · <span style="color:var(--red)">●</span> Credentials · 0/2 Teams up</div>
+            <div class="small mono">CPU 0.1/2 · Mem 0.6/4 GB<br>Disk 6.4/20 GB</div>
+            <div class="small" style="color:var(--red);margin-top:6px">⚠ Claude Code sign-in expired 3 h ago (only Maria can fix it)</div><div style="margin-top:8px"><span class="btn sm">View as</span></div></div>
+          <div class="card" style="border-color:var(--red)"><div class="row c"><div class="who grow"><span class="av h4">LP</span><div><b>Lee Park</b><div class="small muted">3 d ago</div></div></div><span class="chip red">locked</span></div>
+            <div class="small" style="margin:8px 0">○ Assistant · <span style="color:var(--grn)">●</span> Credentials · 0/1 Teams up</div>
+            <div class="small" style="color:var(--red)">⚠ Locked after 5 failed sign-ins</div><div style="margin-top:8px" class="row"><span class="btn sm">View as</span><span class="btn sm">Unlock</span></div></div>
+          <div class="card" style="opacity:.6"><div class="row c"><div class="who grow"><span class="av h5">PN</span><div><b>Priya Nair</b><div class="small muted">Nov 27</div></div></div><span class="chip amb">suspended</span></div><div class="small muted" style="margin-top:8px">On leave until Jan 6</div></div>
+          <div class="card" style="border-color:var(--amb)"><div class="who"><span class="av">AS</span><div><b>Ana Silva</b><div class="small muted">yesterday</div></div></div><div class="small" style="color:var(--amb);margin-top:8px">⚠ Personal setup not done</div></div>
+          <div class="card" style="border:1px dashed var(--line);background:transparent"><b class="small">sam@acme.com</b><div class="small" style="color:var(--amb)">Invited · expires in 20 h</div><div class="row" style="gap:6px;margin-top:8px"><span class="btn sm">Send again</span><span class="btn sm d">Withdraw</span></div></div>
+        </div>
+        <div class="small muted">Deactivated: Tom Berg · admin (reserved) not shown</div>
+      </div>
+    </div>
+    <div style="position:absolute;top:0;right:0;bottom:0;width:400px;background:var(--bg);border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(0,0,0,.12);padding:14px;display:flex;flex-direction:column;gap:10px">
+      <div class="row c"><div class="who grow"><span class="av h3">KT</span><div><b>Kim Tran</b><div class="small muted">kim@acme.com</div></div></div><span class="btn sm">✕</span></div>
+      <div class="row c" style="gap:6px"><span class="chip grn">active</span></div>
+      <div class="row wrap" style="gap:6px"><span class="btn sm p">View as</span><span class="btn sm d">Suspend…</span><span class="btn sm">Reset User space…</span><span class="btn sm d">Deactivate…</span></div>
+      <div class="card"><h3>Setup and credentials <span class="small" style="text-transform:none;letter-spacing:0">never keys</span></h3><div class="small"><b>Claude Code</b> · signed in · <span class="chip grn">✓ passed its check</span></div></div>
+      <div class="card"><h3>User space <span class="btn sm">Override limits…</span></h3><div class="small mono">CPU 1.9/2 · Memory 3.8/4 GB · Disk 19.1/20 GB</div></div>
+      <div class="card"><h3>Sessions and tokens</h3><div class="small" style="display:flex;flex-direction:column;gap:6px"><div class="row c">web · Firefox · 5 h<span class="grow"></span><span class="btn sm d">End</span></div><div class="row c">mcp · kim-desktop · 2 d<span class="grow"></span><span class="btn sm d">End</span></div></div></div>
+      <div class="card"><h3>History <span class="small" style="text-transform:none;letter-spacing:0">Kim sees this too</span></h3><div class="small">09:30 · User space disk at 95% of its limit<br>09:01 · Third Team spun up; warm limit reached</div></div>
+    </div>
+  </div></div></div>
 </section>
 
 <!-- ================= COMPARE ================= -->
