@@ -2,7 +2,7 @@
 // (todo | in-progress | blocked | done) and update "updated". The page reads this file.
 window.TRACKER = {
  "project": "go-build-it",
- "updated": "2026-11-20",
+ "updated": "2026-11-30",
  "sizes": {
   "S": 1,
   "M": 3,
@@ -423,12 +423,13 @@ window.TRACKER = {
    "gateCriteria": [
     "The owner switches to multi-user mode; maria accepts an invitation, sets a password and a passkey, and signs in",
     "gbi login gets a token; an agent session's token ends with its session; X-GBI-Persona is ignored",
-    "Loopback is refused until trusted as a named service account; an unlinked Tailscale login gets the sign-in page"
+    "Loopback is refused until trusted as a named service account; an unlinked Tailscale login gets the sign-in page",
+    "A fresh shared-server install prints a one-time link; the admin finishes Server setup in the browser (or with gbi server setup) and invites maria, who sets up her own Assistant"
    ]
   },
   {
    "id": "P30",
-   "name": "People & access (the admin console)",
+   "name": "Users, View as and settings (the admin console)",
    "mvp": false,
    "goal": "Take 1: People & access with users, statuses, groups, service accounts and custom roles; each project has an Access tab that answers \"can this person do this, and why?\"; access is requested and granted from the inbox.",
    "gate": "Access review by the owner",
@@ -453,7 +454,7 @@ window.TRACKER = {
   },
   {
    "id": "P32",
-   "name": "Sign-off routes and access review",
+   "name": "Sign-off records",
    "mvp": false,
    "goal": "Gates are signed off by the groups that must sign them, in order or together; sign-offs are tied to versions; an access review finds risky access and exports it.",
    "gate": "Sign-off rehearsal",
@@ -477,15 +478,16 @@ window.TRACKER = {
   },
   {
    "id": "P34",
-   "name": "Per-user workspaces on a Linux server",
+   "name": "User spaces and isolation levels",
    "mvp": false,
-   "goal": "On a multi-user Linux server every user works in their own isolated workspace: images pulled with go-containerregistry and run by gVisor with no daemon; their Assistant, agent work, worktrees, credentials and herdr inside; code leaves only through review.",
+   "goal": "Every User has one User space at every isolation level, with a Workspace per Project inside it; the Admin chooses None, Container (runc) or Strong (gVisor, no KVM needed) in Server setup and can change it later; images pulled with go-containerregistry, no daemon, never root; code leaves only through the Forge.",
    "gate": "Two users, two workspaces",
    "gateCriteria": [
     "On a stock Linux server, david and maria each get a workspace; from inside maria's, nothing of david's (files, processes, credentials) or the server's data can be seen",
     "An agent task runs in its starter's workspace, is watched and taken over from the UI, and its change leaves only through Courier and review",
     "A workspace starts in under 3 s, and a real task (npm ci, tests, git) runs within 10% of the host or with a reasoned exception (NFR-25)",
-    "The doctor explains what a host is missing for the runtime; solo mode, macOS and Windows behave as before"
+    "The doctor explains what a host is missing for the runtime; macOS and Windows stay None and solo mode on Linux defaults to None",
+    "Switching the level from None to Strong moves each User space at its next start with its files and sign-ins; at None the warning shows in Settings, the admin console and the doctor"
    ]
   }
  ],
@@ -5090,27 +5092,6 @@ window.TRACKER = {
    "q": []
   },
   {
-   "id": "P27-02",
-   "phase": "P27",
-   "title": "Permissions, built-in access roles and grants per project (users, groups later, AI members); project default and private projects",
-   "reqs": [
-    "FR-172",
-    "FR-173",
-    "FR-177"
-   ],
-   "views": [
-    "UM-1b",
-    "UM-1c"
-   ],
-   "size": "L",
-   "deps": [
-    "P27-01"
-   ],
-   "status": "todo",
-   "done": "",
-   "q": []
-  },
-  {
    "id": "P27-03",
    "phase": "P27",
    "title": "Every route declares its permission in the route table; one check for UI, CLI and MCP; denials name the missing permission",
@@ -5121,9 +5102,7 @@ window.TRACKER = {
    ],
    "views": [],
    "size": "L",
-   "deps": [
-    "P27-02"
-   ],
+   "deps": [],
    "status": "todo",
    "done": "",
    "q": []
@@ -5221,11 +5200,10 @@ window.TRACKER = {
   {
    "id": "P27-09",
    "phase": "P27",
-   "title": "Dev actions recorded as the user, marked dev with who switched; the bar explains the last allow or deny",
+   "title": "Dev actions recorded as the user, marked dev with who switched; the bar explains the last allow or deny (whose request, and whether an AI member may)",
    "reqs": [
     "FR-193",
-    "FR-186",
-    "FR-178"
+    "FR-186"
    ],
    "views": [
     "UM-D1"
@@ -5241,7 +5219,7 @@ window.TRACKER = {
   {
    "id": "P27-10",
    "phase": "P27",
-   "title": "Per-user inbox, projects and pins follow the acting user",
+   "title": "Per-user inbox, projects and pins follow the acting user; nothing of another user's shown",
    "reqs": [
     "FR-170"
    ],
@@ -5251,6 +5229,23 @@ window.TRACKER = {
    "size": "M",
    "deps": [
     "P27-07"
+   ],
+   "status": "todo",
+   "done": "",
+   "q": []
+  },
+  {
+   "id": "P27-12",
+   "phase": "P27",
+   "title": "Use GLOSSARY.md's words in code, UI, CLI and docs: AI member (not persona), Archetype, Review assessment (not Lens review; Lens is only a name), Team role, User space and Workspace",
+   "reqs": [
+    "FR-26",
+    "FR-179"
+   ],
+   "views": [],
+   "size": "M",
+   "deps": [
+    "P26-14"
    ],
    "status": "todo",
    "done": "",
@@ -5270,10 +5265,11 @@ window.TRACKER = {
    ],
    "size": "M",
    "deps": [
+    "P27-04",
     "P27-08",
     "P27-09",
     "P27-10",
-    "P27-04"
+    "P27-12"
    ],
    "status": "todo",
    "done": "",
@@ -5301,7 +5297,7 @@ window.TRACKER = {
   {
    "id": "P28-02",
    "phase": "P28",
-   "title": "Assistant always running while its user is signed in or switched to; own herdr pane per user; idle stop; conversation resumed",
+   "title": "Assistant always running while its user is signed in or switched to; own herdr pane in the user's User space; idle stop; conversation resumed",
    "reqs": [
     "FR-196"
    ],
@@ -5376,7 +5372,7 @@ window.TRACKER = {
   {
    "id": "P28-06",
    "phase": "P28",
-   "title": "Warm harnesses: Assistants and members of projects with queued work kept started within count and memory limits; Settings shows each with memory",
+   "title": "Warm harnesses: each signed-in user's Assistant and the Teams that are spun up, within count and memory limits",
    "reqs": [
     "FR-204"
    ],
@@ -5496,6 +5492,73 @@ window.TRACKER = {
    "q": []
   },
   {
+   "id": "P28-15",
+   "phase": "P28",
+   "title": "Spin up a Project's Team: open its herdr workspace, start every AI member resuming its Conversation, PM first when limits bind; gbi team up and MCP",
+   "reqs": [
+    "FR-247",
+    "FR-204"
+   ],
+   "views": [],
+   "size": "M",
+   "deps": [
+    "P28-06"
+   ],
+   "status": "todo",
+   "done": "",
+   "q": []
+  },
+  {
+   "id": "P28-16",
+   "phase": "P28",
+   "title": "Spin down: wait for running work (default) or stop now, sessions marked interrupted; Conversations kept",
+   "reqs": [
+    "FR-248"
+   ],
+   "views": [],
+   "size": "S",
+   "deps": [
+    "P28-15"
+   ],
+   "status": "todo",
+   "done": "",
+   "q": []
+  },
+  {
+   "id": "P28-17",
+   "phase": "P28",
+   "title": "Idle spin-down (My settings, default 30 minutes, capped by Server settings); the PM may spin its Team down with gbi team down; queued work spins members up; all recorded",
+   "reqs": [
+    "FR-249",
+    "FR-250"
+   ],
+   "views": [],
+   "size": "M",
+   "deps": [
+    "P28-16"
+   ],
+   "status": "todo",
+   "done": "",
+   "q": []
+  },
+  {
+   "id": "P28-18",
+   "phase": "P28",
+   "title": "A Project's first tab: chat with the Project Manager (chat view of its pane) with a switch to its terminal view; Spin up and Spin down; Open team terminal (the whole herdr workspace in xterm); Copy command (gbi workspace attach)",
+   "reqs": [
+    "FR-251",
+    "FR-227"
+   ],
+   "views": [],
+   "size": "L",
+   "deps": [
+    "P28-15"
+   ],
+   "status": "todo",
+   "done": "",
+   "q": []
+  },
+  {
    "id": "P28-13",
    "phase": "P28",
    "title": "Findable everywhere: first sign-in, top bar, home card, profile, Settings, phone home and More, ⌘K, Learn lesson 0, docs",
@@ -5508,24 +5571,6 @@ window.TRACKER = {
    "size": "S",
    "deps": [
     "P28-12"
-   ],
-   "status": "todo",
-   "done": "",
-   "q": []
-  },
-  {
-   "id": "P28-14",
-   "phase": "P28",
-   "title": "Shared mode set up by an admin through the same wizard in Settings → Harnesses",
-   "reqs": [
-    "FR-225"
-   ],
-   "views": [
-    "UM-D4"
-   ],
-   "size": "S",
-   "deps": [
-    "P28-11"
    ],
    "status": "todo",
    "done": "",
@@ -5549,8 +5594,7 @@ window.TRACKER = {
     "P28-07",
     "P28-11",
     "P28-12",
-    "P28-13",
-    "P28-14"
+    "P28-13"
    ],
    "status": "todo",
    "done": "",
@@ -5736,6 +5780,99 @@ window.TRACKER = {
    "q": []
   },
   {
+   "id": "P29-12",
+   "phase": "P29",
+   "title": "Server setup: one-time link printed by a shared-server install, the Admin's password and second step set there; every step also a gbi server setup command and MCP operation",
+   "reqs": [
+    "FR-229",
+    "FR-230"
+   ],
+   "views": [
+    "UM-V1"
+   ],
+   "size": "L",
+   "deps": [
+    "P29-11"
+   ],
+   "status": "todo",
+   "done": "",
+   "q": []
+  },
+  {
+   "id": "P29-13",
+   "phase": "P29",
+   "title": "Required steps (the Admin account, explicit isolation level) block invites; defaults for the rest; Server setup incomplete in the admin console; doctor check server.setup",
+   "reqs": [
+    "FR-231",
+    "FR-234"
+   ],
+   "views": [
+    "UM-V1",
+    "UM-V3"
+   ],
+   "size": "M",
+   "deps": [
+    "P29-12"
+   ],
+   "status": "todo",
+   "done": "",
+   "q": []
+  },
+  {
+   "id": "P29-14",
+   "phase": "P29",
+   "title": "Switching solo to multi-user starts Server setup and creates the Admin; the solo person becomes the first User and keeps their setup as their User space; solo has no Server setup and no Admin",
+   "reqs": [
+    "FR-233",
+    "FR-163"
+   ],
+   "views": [
+    "UM-V1"
+   ],
+   "size": "M",
+   "deps": [
+    "P29-12"
+   ],
+   "status": "todo",
+   "done": "",
+   "q": []
+  },
+  {
+   "id": "P29-15",
+   "phase": "P29",
+   "title": "Second step always required for the Admin, optional for Users; invite links for people without an account, expiring after 7 days",
+   "reqs": [
+    "FR-161",
+    "FR-169"
+   ],
+   "views": [],
+   "size": "M",
+   "deps": [
+    "P29-12"
+   ],
+   "status": "todo",
+   "done": "",
+   "q": []
+  },
+  {
+   "id": "P29-17",
+   "phase": "P29",
+   "title": "The reserved Admin account: no Projects, Assistant or credentials; cannot be removed; each Admin sign-in recorded with where it came from",
+   "reqs": [
+    "FR-241",
+    "FR-188",
+    "FR-186"
+   ],
+   "views": [],
+   "size": "M",
+   "deps": [
+    "P29-12"
+   ],
+   "status": "todo",
+   "done": "",
+   "q": []
+  },
+  {
    "id": "P29-08",
    "phase": "P29",
    "title": "Tests, docs, CHANGELOG, release",
@@ -5753,7 +5890,11 @@ window.TRACKER = {
     "P29-05",
     "P29-07",
     "P29-09",
-    "P29-10"
+    "P29-10",
+    "P29-13",
+    "P29-14",
+    "P29-15",
+    "P29-17"
    ],
    "status": "todo",
    "done": "",
@@ -5762,7 +5903,7 @@ window.TRACKER = {
   {
    "id": "P30-01",
    "phase": "P30",
-   "title": "People & access → Users: statuses and filters, invitations by email, bulk actions; gbi users",
+   "title": "Admin console → Users: statuses and filters, invitations by email, bulk actions; gbi users",
    "reqs": [
     "FR-169",
     "FR-170"
@@ -5783,7 +5924,7 @@ window.TRACKER = {
   {
    "id": "P30-02",
    "phase": "P30",
-   "title": "A person's page: status, sign-in methods, projects and roles with where each came from, sessions and tokens, access history",
+   "title": "A User's page: status, sign-in methods, setup and credential health (never keys), User space use and limits, sessions and tokens, history; View as opens the rest",
    "reqs": [
     "FR-170"
    ],
@@ -5799,16 +5940,18 @@ window.TRACKER = {
    "q": []
   },
   {
-   "id": "P30-03",
+   "id": "P30-08",
    "phase": "P30",
-   "title": "Groups and service accounts",
+   "title": "Private per User: every route checks the request is its own User's (or the Admin's, read-only); Projects, Conversations, queues, gates and history never shown to another User; no access roles, grants or groups",
    "reqs": [
-    "FR-171"
+    "FR-239",
+    "FR-243",
+    "FR-185",
+    "FR-179",
+    "FR-183"
    ],
-   "views": [
-    "UM-1a"
-   ],
-   "size": "M",
+   "views": [],
+   "size": "L",
    "deps": [
     "P30-01"
    ],
@@ -5817,93 +5960,35 @@ window.TRACKER = {
    "q": []
   },
   {
-   "id": "P30-04",
+   "id": "P30-09",
    "phase": "P30",
-   "title": "Custom access roles: tick permissions, start from a role, gate types, versions, who it affects; risky permissions marked",
+   "title": "Admin's yellow bar with View as: everything as the chosen User sees it, read-only; each use in that User's own history; shares its component with the dev bar",
    "reqs": [
-    "FR-174",
-    "FR-175"
-   ],
-   "views": [
-    "UM-1b"
-   ],
-   "size": "L",
-   "deps": [
-    "P30-03"
-   ],
-   "status": "todo",
-   "done": "",
-   "q": []
-  },
-  {
-   "id": "P30-05",
-   "phase": "P30",
-   "title": "Project → Access tab and Check access",
-   "reqs": [
-    "FR-178",
-    "FR-177"
-   ],
-   "views": [
-    "UM-1c"
-   ],
-   "size": "M",
-   "deps": [
-    "P30-04"
-   ],
-   "status": "todo",
-   "done": "",
-   "q": []
-  },
-  {
-   "id": "P30-06",
-   "phase": "P30",
-   "title": "Request access from a link; requests in the access managers' inbox on desktop and phone",
-   "reqs": [
-    "FR-181"
-   ],
-   "views": [
-    "UM-2d"
-   ],
-   "size": "M",
-   "deps": [
-    "P30-05"
-   ],
-   "status": "todo",
-   "done": "",
-   "q": []
-  },
-  {
-   "id": "P30-07",
-   "phase": "P30",
-   "title": "Nobody signs off their own work; more than one approver per project",
-   "reqs": [
-    "FR-180"
+    "FR-242",
+    "FR-186"
    ],
    "views": [],
-   "size": "S",
+   "size": "M",
    "deps": [
-    "P30-05"
+    "P30-08",
+    "P29-17"
    ],
    "status": "todo",
    "done": "",
    "q": []
   },
   {
-   "id": "P30-08",
+   "id": "P30-10",
    "phase": "P30",
-   "title": "Tests, docs, CHANGELOG, release",
+   "title": "Server settings (Admin) and My settings (each User): defaults a User may override, limits nobody exceeds, each screen says its level; shared Archetypes and standards edited only by the Admin; personal Archetypes",
    "reqs": [
-    "FR-133",
-    "FR-130"
+    "FR-245",
+    "FR-240"
    ],
-   "views": [
-    "UM-1a"
-   ],
+   "views": [],
    "size": "M",
    "deps": [
-    "P30-02",
-    "P30-06",
-    "P30-07"
+    "P30-08"
    ],
    "status": "todo",
    "done": "",
@@ -5912,7 +5997,7 @@ window.TRACKER = {
   {
    "id": "P31-01",
    "phase": "P31",
-   "title": "Shared or Per user setting (Per user is the default in multi-user mode); Settings → Harnesses shows the credential for each harness and model",
+   "title": "Credentials always belong to one User (no Shared mode); My settings shows each harness's credential and tests it",
    "reqs": [
     "FR-200",
     "FR-202"
@@ -5967,43 +6052,6 @@ window.TRACKER = {
    "q": []
   },
   {
-   "id": "P31-04",
-   "phase": "P31",
-   "title": "Work runs on the starter's credentials; automatic dispatch only for projects naming whose credentials pay",
-   "reqs": [
-    "FR-203"
-   ],
-   "views": [],
-   "size": "M",
-   "deps": [
-    "P31-02",
-    "P31-03"
-   ],
-   "status": "todo",
-   "done": "",
-   "q": []
-  },
-  {
-   "id": "P31-05",
-   "phase": "P31",
-   "title": "Doctor tests each credential and that the configured model starts without a menu",
-   "reqs": [
-    "FR-202",
-    "FR-205",
-    "FR-07b"
-   ],
-   "views": [
-    "UM-D4"
-   ],
-   "size": "S",
-   "deps": [
-    "P31-04"
-   ],
-   "status": "todo",
-   "done": "",
-   "q": []
-  },
-  {
    "id": "P31-06",
    "phase": "P31",
    "title": "Tests (harness check in Per user mode), docs, CHANGELOG, release",
@@ -6021,19 +6069,19 @@ window.TRACKER = {
    "q": []
   },
   {
-   "id": "P32-01",
-   "phase": "P32",
-   "title": "Sign-off routes per gate type: groups or roles, in order or together, how many from each",
+   "id": "P31-05",
+   "phase": "P31",
+   "title": "Credential vault per User: API keys encrypted, never shown again; signed-in harnesses recorded; set once in Personal setup, managed in My settings, used by every Workspace; work runs on the Project's User's credentials",
    "reqs": [
-    "FR-182",
-    "FR-115"
+    "FR-244",
+    "FR-203",
+    "FR-200",
+    "FR-202"
    ],
-   "views": [
-    "UM-3c"
-   ],
-   "size": "L",
+   "views": [],
+   "size": "M",
    "deps": [
-    "P30-08"
+    "P31-02"
    ],
    "status": "todo",
    "done": "",
@@ -6042,67 +6090,14 @@ window.TRACKER = {
   {
    "id": "P32-02",
    "phase": "P32",
-   "title": "Sign-offs tied to versions; changes withdraw them; delegation for a period",
+   "title": "Sign-offs tied to versions; changing what was signed withdraws the sign-off",
    "reqs": [
-    "FR-183",
-    "FR-184"
+    "FR-183"
    ],
    "views": [
     "UM-3c"
    ],
    "size": "M",
-   "deps": [
-    "P32-01"
-   ],
-   "status": "todo",
-   "done": "",
-   "q": []
-  },
-  {
-   "id": "P32-03",
-   "phase": "P32",
-   "title": "Access review: findings, decisions with reasons, CSV export",
-   "reqs": [
-    "FR-187"
-   ],
-   "views": [
-    "UM-3d"
-   ],
-   "size": "M",
-   "deps": [
-    "P30-08"
-   ],
-   "status": "todo",
-   "done": "",
-   "q": []
-  },
-  {
-   "id": "P32-04",
-   "phase": "P32",
-   "title": "Temporary elevation with a reason, approved and ended by itself (later phase)",
-   "reqs": [
-    "FR-189"
-   ],
-   "views": [],
-   "size": "M",
-   "deps": [
-    "P32-03"
-   ],
-   "status": "todo",
-   "done": "",
-   "q": []
-  },
-  {
-   "id": "P32-05",
-   "phase": "P32",
-   "title": "Project-defined roles in docs/gbi.toml under a ceiling: not planned (Take 2); revisit only if asked",
-   "reqs": [
-    "FR-176"
-   ],
-   "views": [
-    "UM-2c"
-   ],
-   "size": "S",
    "deps": [],
    "status": "todo",
    "done": "",
@@ -6119,8 +6114,7 @@ window.TRACKER = {
    "views": [],
    "size": "M",
    "deps": [
-    "P32-02",
-    "P32-03"
+    "P32-02"
    ],
    "status": "todo",
    "done": "",
@@ -6149,10 +6143,9 @@ window.TRACKER = {
   {
    "id": "P33-02",
    "phase": "P33",
-   "title": "Sign in with SSO; match by verified email; groups from a claim; local accounts off with break-glass",
+   "title": "Sign in with SSO; match by verified email; local accounts off with break-glass for the Admin",
    "reqs": [
-    "FR-162",
-    "FR-171"
+    "FR-162"
    ],
    "views": [
     "UM-S1"
@@ -6187,7 +6180,7 @@ window.TRACKER = {
   {
    "id": "P34-01",
    "phase": "P34",
-   "title": "Spike: gVisor runs a workspace image built from go-containerregistry, rootless or least privilege; herdr and harnesses work inside; measure start and task cost against runc and the host",
+   "title": "Spike on a plain cloud VM without KVM: gVisor runs a workspace image from go-containerregistry, rootless under the server account; herdr and harnesses inside; start time and a real task measured (KVM mode later, where a KVM machine is to hand)",
    "reqs": [
     "FR-208",
     "FR-209",
@@ -6208,7 +6201,7 @@ window.TRACKER = {
   {
    "id": "P34-02",
    "phase": "P34",
-   "title": "Decide ADR-017 from the spike (accept, or fall back to runc by default or containerd)",
+   "title": "Decide ADR-017 from the spike (accept, or fall back to Container as the recommended level, or containerd)",
    "reqs": [
     "FR-208"
    ],
@@ -6228,7 +6221,7 @@ window.TRACKER = {
   {
    "id": "P34-03",
    "phase": "P34",
-   "title": "Runtime interface (create, start, run, attach, stop, remove, use) with gVisor and runc implementations",
+   "title": "Runtime interface (create, start, run, attach, stop, remove, use) with None, runc and gVisor implementations",
    "reqs": [
     "FR-208"
    ],
@@ -6262,7 +6255,7 @@ window.TRACKER = {
   {
    "id": "P34-05",
    "phase": "P34",
-   "title": "Limits (CPU, memory, disk, processes) per everyone, group or user; use shown in Settings, profile and the dev bar",
+   "title": "Limits (CPU, memory, disk, processes) as a server default with per-User overrides; use shown in Settings, profile and the dev bar",
    "reqs": [
     "FR-210"
    ],
@@ -6294,7 +6287,7 @@ window.TRACKER = {
   {
    "id": "P34-07",
    "phase": "P34",
-   "title": "herdr inside each workspace; terminal view, output and blocked detection across the boundary; watch by project access, control only your own",
+   "title": "herdr inside each User space; terminal view, output and blocked detection across the boundary; people watch only their own agents, the Admin through View as",
    "reqs": [
     "FR-214",
     "FR-66",
@@ -6330,7 +6323,7 @@ window.TRACKER = {
   {
    "id": "P34-09",
    "phase": "P34",
-   "title": "Lifecycle: create, start, stop when idle, keep, reset or remove by an admin, all recorded; image updates staged and reversible",
+   "title": "User space lifecycle: create, start, stop when nothing runs, keep, reset or remove by the Admin, all recorded where the User sees it; image updates staged",
    "reqs": [
     "FR-215",
     "FR-218"
@@ -6364,7 +6357,7 @@ window.TRACKER = {
   {
    "id": "P34-11",
    "phase": "P34",
-   "title": "Doctor: user namespaces, subordinate IDs, cgroups v2 delegation, KVM; solo mode, macOS and Windows unchanged; NFR-20 in multi-user mode",
+   "title": "Doctor: which levels the host supports (subordinate IDs for the server account, cgroups v2 delegation, runsc, KVM for gVisor's KVM mode), each gap explained",
    "reqs": [
     "FR-216",
     "NFR-20"
@@ -6373,6 +6366,102 @@ window.TRACKER = {
    "size": "M",
    "deps": [
     "P34-03"
+   ],
+   "status": "todo",
+   "done": "",
+   "q": []
+  },
+  {
+   "id": "P34-13",
+   "phase": "P34",
+   "title": "Isolation level setting (None, Container, Strong), per server only, with the None warning everywhere it applies; the None runtime behind the same interface",
+   "reqs": [
+    "FR-235",
+    "FR-208",
+    "FR-207"
+   ],
+   "views": [
+    "UM-V2"
+   ],
+   "size": "M",
+   "deps": [
+    "P34-03"
+   ],
+   "status": "todo",
+   "done": "",
+   "q": []
+  },
+  {
+   "id": "P34-14",
+   "phase": "P34",
+   "title": "Host preparation in Server setup: sudo commands shown and checked, never root; only levels whose checks pass are offered; rootless under the server account, one container per User space",
+   "reqs": [
+    "FR-232",
+    "FR-238",
+    "FR-216"
+   ],
+   "views": [
+    "UM-V2"
+   ],
+   "size": "M",
+   "deps": [
+    "P34-13",
+    "P29-13"
+   ],
+   "status": "todo",
+   "done": "",
+   "q": []
+  },
+  {
+   "id": "P34-15",
+   "phase": "P34",
+   "title": "Change the level later: each User space moves at its next start, keeping files and sign-ins; restart to apply in the admin console; recorded",
+   "reqs": [
+    "FR-236"
+   ],
+   "views": [
+    "UM-V3"
+   ],
+   "size": "M",
+   "deps": [
+    "P34-13",
+    "P34-09"
+   ],
+   "status": "todo",
+   "done": "",
+   "q": []
+  },
+  {
+   "id": "P34-16",
+   "phase": "P34",
+   "title": "Solo mode on Linux may opt in to Container or Strong; macOS and Windows stay None",
+   "reqs": [
+    "FR-237",
+    "FR-216"
+   ],
+   "views": [],
+   "size": "S",
+   "deps": [
+    "P34-13"
+   ],
+   "status": "todo",
+   "done": "",
+   "q": []
+  },
+  {
+   "id": "P34-17",
+   "phase": "P34",
+   "title": "A User space holds a Workspace per Project (clone and herdr workspace); harness sign-ins once for all of them; members may read their User's other Projects and are told to change only their own",
+   "reqs": [
+    "FR-246",
+    "FR-207",
+    "FR-213",
+    "FR-212"
+   ],
+   "views": [],
+   "size": "M",
+   "deps": [
+    "P34-13"
    ],
    "status": "todo",
    "done": "",
@@ -6392,7 +6481,11 @@ window.TRACKER = {
    "deps": [
     "P34-09",
     "P34-10",
-    "P34-11"
+    "P34-11",
+    "P34-14",
+    "P34-15",
+    "P34-16",
+    "P34-17"
    ],
    "status": "todo",
    "done": "",
@@ -6617,55 +6710,55 @@ window.TRACKER = {
    "section": "4.4 Users, sign-in and access control (rev 12)"
   },
   "FR-170": {
-   "text": "Admins SHALL invite users by email, choosing their first groups or project access.",
+   "text": "The Admin SHALL invite Users by email.",
    "section": "4.4 Users, sign-in and access control (rev 12)"
   },
   "FR-171": {
-   "text": "go-build-it SHALL support groups (for example the stakeholder kinds:",
+   "text": "~~go-build-it SHALL support groups (for example the stakeholder kinds:",
    "section": "4.4 Users, sign-in and access control (rev 12)"
   },
   "FR-172": {
-   "text": "Access SHALL be built from permissions.",
+   "text": "~~Access SHALL be built from permissions.",
    "section": "4.4 Users, sign-in and access control (rev 12)"
   },
   "FR-173": {
-   "text": "An access role SHALL be a named set of permissions with a scope (project or system).",
+   "text": "~~An access role SHALL be a named set of permissions with a scope (project or system).",
    "section": "4.4 Users, sign-in and access control (rev 12)"
   },
   "FR-174": {
-   "text": "Admins SHALL be able to create custom access roles from the start, as flexible as custom artifact tabs (FR-151):",
+   "text": "~~Admins SHALL be able to create custom access roles from the start, as flexible as custom artifact tabs (FR-151):",
    "section": "4.4 Users, sign-in and access control (rev 12)"
   },
   "FR-175": {
-   "text": "Permissions that spend money (start agent work) or can't be undone (merge and release) SHALL be marked wherever roles are edited or granted.",
+   "text": "~~Permissions that spend money (start agent work) or can't be undone (merge and release) SHALL be marked wherever roles are edited or granted.~~ Withdrawn in rev 16:",
    "section": "4.4 Users, sign-in and access control (rev 12)"
   },
   "FR-176": {
-   "text": "Projects MAY define their own roles in the repository (for example [roles] in docs/gbi.toml), within a ceiling the server admin sets:",
+   "text": "~~Projects MAY define their own roles in the repository (for example [roles] in docs/gbi.toml), within a ceiling the server admin sets:",
    "section": "4.4 Users, sign-in and access control (rev 12)"
   },
   "FR-177": {
-   "text": "A grant SHALL give a user, a group or an AI member an access role on one project, or on all projects.",
+   "text": "~~A grant SHALL give a user, a group or an AI member an access role on one project, or on all projects.",
    "section": "4.4 Users, sign-in and access control (rev 12)"
   },
   "FR-178": {
-   "text": "A project's access list SHALL show every grant with where it came from (direct, a group, the project default, an archetype) and SHALL answer \"can this person do this, and why?\" for",
+   "text": "~~A project's access list SHALL show every grant with where it came from (direct, a group, the project default, an archetype) and SHALL answer \"can this person do this, and why?\" f",
    "section": "4.4 Users, sign-in and access control (rev 12)"
   },
   "FR-179": {
-   "text": "AI members SHALL be subject to the same permission checks as people.",
+   "text": "AI members SHALL be able to do only what their User may do in that User's own Projects, and SHALL never approve a review gate or answer a question for a person; this is not a setti",
    "section": "4.4 Users, sign-in and access control (rev 12)"
   },
   "FR-180": {
-   "text": "Nobody signs off their own work:",
+   "text": "~~Nobody signs off their own work:",
    "section": "4.4 Users, sign-in and access control (rev 12)"
   },
   "FR-181": {
-   "text": "Someone who opens a link to a project they can't see SHALL be offered Request access with a reason.",
+   "text": "~~Someone who opens a link to a project they can't see SHALL be offered Request access with a reason.",
    "section": "4.4 Users, sign-in and access control (rev 12)"
   },
   "FR-182": {
-   "text": "A gate type MAY name the groups or roles that must sign it off, in order or side by side, with how many from each (a sign-off route).",
+   "text": "~~A gate type MAY name the groups or roles that must sign it off, in order or side by side, with how many from each (a sign-off route).",
    "section": "4.4 Users, sign-in and access control (rev 12)"
   },
   "FR-183": {
@@ -6673,7 +6766,7 @@ window.TRACKER = {
    "section": "4.4 Users, sign-in and access control (rev 12)"
   },
   "FR-184": {
-   "text": "A signer MAY delegate a step for a period (for example during leave); the delegation SHALL be recorded and shown on the route.",
+   "text": "~~A signer MAY delegate a step for a period (for example during leave); the delegation SHALL be recorded and shown on the route.~~ Withdrawn in rev 16:",
    "section": "4.4 Users, sign-in and access control (rev 12)"
   },
   "FR-185": {
@@ -6685,15 +6778,15 @@ window.TRACKER = {
    "section": "4.4 Users, sign-in and access control (rev 12)"
   },
   "FR-187": {
-   "text": "An admin or auditor SHALL be able to run an access review:",
+   "text": "~~An admin or auditor SHALL be able to run an access review:",
    "section": "4.4 Users, sign-in and access control (rev 12)"
   },
   "FR-188": {
-   "text": "There SHALL always be at least one active Owner; the last one SHALL NOT be suspended, deactivated or demoted.",
+   "text": "The reserved Admin account (FR-241) SHALL NOT be suspended, deactivated or removed.",
    "section": "4.4 Users, sign-in and access control (rev 12)"
   },
   "FR-189": {
-   "text": "Temporary elevation MAY be requested (a role on a project for a set time, with a reason) and approved by someone who manages that project's access; it SHALL end by itself and be re",
+   "text": "~~Temporary elevation MAY be requested (a role on a project for a set time, with a reason) and approved by someone who manages that project's access; it SHALL end by itself and be ",
    "section": "4.4 Users, sign-in and access control (rev 12)"
   },
   "FR-190": {
@@ -6741,7 +6834,7 @@ window.TRACKER = {
    "section": "4.7 Setting up in the browser (rev 15)"
   },
   "FR-220": {
-   "text": "To sign a harness in, the server SHALL start it for that person (in their own harness configuration folder, and in their workspace where workspaces exist, FR-207) in a herdr pane, ",
+   "text": "To sign a harness in, the server SHALL start it for that person (in their own harness configuration folder, in their User space, FR-246) in a herdr pane, and show its terminal in t",
    "section": "4.7 Setting up in the browser (rev 15)"
   },
   "FR-221": {
@@ -6761,7 +6854,7 @@ window.TRACKER = {
    "section": "4.7 Setting up in the browser (rev 15)"
   },
   "FR-225": {
-   "text": "In Shared mode, an admin SHALL set up the server's harnesses through the same wizard in Settings → Harnesses, and users skip the harness steps.",
+   "text": "~~In Shared mode, an admin SHALL set up the server's harnesses through the same wizard in Settings → Harnesses, and users skip the harness steps.~~ Withdrawn in rev 16:",
    "section": "4.7 Setting up in the browser (rev 15)"
   },
   "FR-226": {
@@ -6775,6 +6868,58 @@ window.TRACKER = {
   "FR-228": {
    "text": "Setting up and fixing the Assistant SHALL be easy to find wherever someone looks:",
    "section": "4.7 Setting up in the browser (rev 15)"
+  },
+  "FR-229": {
+   "text": "Server setup SHALL cover the server's mode (FR-163), the Admin account's password and second step (FR-241), the isolation level (FR-235), remote access (§4.2), the sign-in policy (",
+   "section": "4.8 Server setup (rev 16)"
+  },
+  "FR-230": {
+   "text": "Installing go-build-it as a shared server SHALL end by printing a one-time Server setup link (single use, expiring after 24 hours by default) that opens Server setup and sets the A",
+   "section": "4.8 Server setup (rev 16)"
+  },
+  "FR-231": {
+   "text": "Two steps SHALL be required before anyone else can be invited:",
+   "section": "4.8 Server setup (rev 16)"
+  },
+  "FR-232": {
+   "text": "go-build-it SHALL never run as root or ask for a root password.",
+   "section": "4.8 Server setup (rev 16)"
+  },
+  "FR-233": {
+   "text": "Solo mode has no Server setup:",
+   "section": "4.8 Server setup (rev 16)"
+  },
+  "FR-234": {
+   "text": "Server setup SHALL be easy to find:",
+   "section": "4.8 Server setup (rev 16)"
+  },
+  "FR-239": {
+   "text": "Everything in go-build-it SHALL be private to one User except what FR-240 shares:",
+   "section": "4.9 Private per User, the Admin and settings (rev 16)"
+  },
+  "FR-240": {
+   "text": "Only organisational things SHALL be shared:",
+   "section": "4.9 Private per User, the Admin and settings (rev 16)"
+  },
+  "FR-241": {
+   "text": "A multi-user server SHALL have exactly one reserved Admin account, created in Server setup (FR-229).",
+   "section": "4.9 Private per User, the Admin and settings (rev 16)"
+  },
+  "FR-242": {
+   "text": "While signed in as the Admin, a yellow bar SHALL be fixed at the top of every screen saying so, with a View as list of Users.",
+   "section": "4.9 Private per User, the Admin and settings (rev 16)"
+  },
+  "FR-243": {
+   "text": "There SHALL be two kinds of account:",
+   "section": "4.9 Private per User, the Admin and settings (rev 16)"
+  },
+  "FR-244": {
+   "text": "Each User SHALL have a Credential vault:",
+   "section": "4.9 Private per User, the Admin and settings (rev 16)"
+  },
+  "FR-245": {
+   "text": "Settings SHALL have two levels:",
+   "section": "4.9 Private per User, the Admin and settings (rev 16)"
   },
   "FR-30": {
    "text": "Everything that can be done in the web UI SHALL also be possible through the CLI, so AI agents can operate the application.",
@@ -7021,7 +7166,7 @@ window.TRACKER = {
    "section": "8.4 Upstream tracking"
   },
   "FR-200": {
-   "text": "A system setting SHALL choose how harnesses are paid for:",
+   "text": "Every harness credential SHALL belong to exactly one User and SHALL never be shared:",
    "section": "8.5 Harness credentials and warm harnesses (rev 13)"
   },
   "FR-201": {
@@ -7029,11 +7174,11 @@ window.TRACKER = {
    "section": "8.5 Harness credentials and warm harnesses (rev 13)"
   },
   "FR-202": {
-   "text": "Settings, and each user's profile in Per user mode, SHALL show which credential each harness and model uses, and SHALL test it with the doctor (FR-07b) without starting project wor",
+   "text": "My settings (FR-245) SHALL show which credential each harness and model uses, and SHALL test it with the doctor (FR-07b) without starting project work.",
    "section": "8.5 Harness credentials and warm harnesses (rev 13)"
   },
   "FR-203": {
-   "text": "In Per user mode, agent work SHALL run on the credentials of the user who started it.",
+   "text": "Agent work SHALL run on the credentials of the User whose Project it is, including work started by automatic dispatch, the review assessment and a resume after a question.",
    "section": "8.5 Harness credentials and warm harnesses (rev 13)"
   },
   "FR-204": {
@@ -7049,11 +7194,11 @@ window.TRACKER = {
    "section": "8.5 Harness credentials and warm harnesses (rev 13)"
   },
   "FR-207": {
-   "text": "In multi-user mode on Linux, each user SHALL have their own workspace:",
+   "text": "Each User SHALL have their own User space (FR-246):",
    "section": "8.6 Per-user workspaces on a Linux server (rev 14)"
   },
   "FR-208": {
-   "text": "Workspaces SHALL run behind one runtime interface in go-build-it (create, start, run a command, attach a terminal, stop, remove, report use), so the runtime can be chosen per insta",
+   "text": "User spaces SHALL run behind one runtime interface in go-build-it (create, start, run a command, attach a terminal, stop, remove, report use), so the runtime can be chosen per inst",
    "section": "8.6 Per-user workspaces on a Linux server (rev 14)"
   },
   "FR-209": {
@@ -7061,7 +7206,7 @@ window.TRACKER = {
    "section": "8.6 Per-user workspaces on a Linux server (rev 14)"
   },
   "FR-210": {
-   "text": "Each workspace SHALL have limits (CPU, memory, disk, processes) set by the admin for everyone, per group or per user, and its use SHALL be shown in Settings, on the user's profile ",
+   "text": "Each workspace SHALL have limits (CPU, memory, disk, processes) set by the Admin as a server default with per-User overrides, and its use SHALL be shown in Settings, on the user's ",
    "section": "8.6 Per-user workspaces on a Linux server (rev 14)"
   },
   "FR-211": {
@@ -7069,11 +7214,11 @@ window.TRACKER = {
    "section": "8.6 Per-user workspaces on a Linux server (rev 14)"
   },
   "FR-212": {
-   "text": "Code leaves a workspace only through review.",
+   "text": "Code leaves a User space only through the Forge.",
    "section": "8.6 Per-user workspaces on a Linux server (rev 14)"
   },
   "FR-213": {
-   "text": "Agent work SHALL run in the workspace of the user who started it, on that user's credentials (FR-203).",
+   "text": "Agent work SHALL run in the Workspace of the Project it belongs to, inside that Project's User's User space, on that User's credentials (FR-203), at every isolation level.",
    "section": "8.6 Per-user workspaces on a Linux server (rev 14)"
   },
   "FR-214": {
@@ -7081,19 +7226,59 @@ window.TRACKER = {
    "section": "8.6 Per-user workspaces on a Linux server (rev 14)"
   },
   "FR-215": {
-   "text": "A workspace SHALL be created when its user first signs in (or is switched to in dev mode), started when they sign in or have work to run, stopped when idle (with the warm-harness r",
+   "text": "A User space SHALL be created when its User first signs in (or is switched to in dev mode), started when they sign in or a Team of theirs spins up (FR-247), stopped when nothing in",
    "section": "8.6 Per-user workspaces on a Linux server (rev 14)"
   },
   "FR-216": {
-   "text": "In solo mode, and on macOS and Windows, go-build-it SHALL keep running everything on the host as today.",
+   "text": "(Rev 16:) On macOS and Windows the isolation level SHALL always be None, as today.",
    "section": "8.6 Per-user workspaces on a Linux server (rev 14)"
   },
   "FR-217": {
-   "text": "A workspace SHALL be inspectable by its user:",
+   "text": "A User space SHALL be inspectable by its User:",
    "section": "8.6 Per-user workspaces on a Linux server (rev 14)"
   },
   "FR-218": {
    "text": "Updating the workspace image SHALL be done like a go-build-it update (FR-06c):",
+   "section": "8.6 Per-user workspaces on a Linux server (rev 14)"
+  },
+  "FR-235": {
+   "text": "(Rev 16) The isolation level SHALL be a server setting chosen in Server setup (FR-231):",
+   "section": "8.6 Per-user workspaces on a Linux server (rev 14)"
+  },
+  "FR-236": {
+   "text": "An admin SHALL be able to change the isolation level at any time.",
+   "section": "8.6 Per-user workspaces on a Linux server (rev 14)"
+  },
+  "FR-237": {
+   "text": "In solo mode on Linux, the owner MAY choose Container or Strong in Settings, to protect their machine from code their agents build.",
+   "section": "8.6 Per-user workspaces on a Linux server (rev 14)"
+  },
+  "FR-238": {
+   "text": "Users are never operating-system accounts.",
+   "section": "8.6 Per-user workspaces on a Linux server (rev 14)"
+  },
+  "FR-246": {
+   "text": "A User's User space SHALL hold one Workspace per Project:",
+   "section": "8.6 Per-user workspaces on a Linux server (rev 14)"
+  },
+  "FR-247": {
+   "text": "A User SHALL be able to spin up a Project's Team from the project's first tab, the CLI (gbi team up PROJECT) and MCP:",
+   "section": "8.6 Per-user workspaces on a Linux server (rev 14)"
+  },
+  "FR-248": {
+   "text": "A User SHALL be able to spin down a Team.",
+   "section": "8.6 Per-user workspaces on a Linux server (rev 14)"
+  },
+  "FR-249": {
+   "text": "A Team SHALL spin down by itself when it has no running session and nobody has viewed it for a set time (My settings, default 30 minutes, capped by a Server settings maximum).",
+   "section": "8.6 Per-user workspaces on a Linux server (rev 14)"
+  },
+  "FR-250": {
+   "text": "Work queued while a Team is down (by the User, the Assistant or automatic dispatch) SHALL spin up the members it needs, under the same limits.",
+   "section": "8.6 Per-user workspaces on a Linux server (rev 14)"
+  },
+  "FR-251": {
+   "text": "A Project's first tab SHALL be a full chat with the Project Manager AI member:",
    "section": "8.6 Per-user workspaces on a Linux server (rev 14)"
   },
   "FR-90": {
@@ -7311,12 +7496,12 @@ window.TRACKER = {
   "Q11": "Should the doctor's prompt tier (FR-07b) ever run on its own? Answered 2026-11-09: no. It runs only when asked for, because it uses tokens. See ADR-012.",
   "Q12": "Should lessons use a sandbox or a real project? Answered 2026-11-09: a practice project with the scripted fake harness by default (FR-136); the last lesson moves to a real project. Claude Code is the main harness example (FR-137). See ADR-012.",
   "Q13": "Which user management take? Answered 2026-11-20: Take 1, the admin console. Dev mode first (§4.5), then the personal Assistant (§4.6). Project-defined roles (FR-176) are not planned.",
-  "Q14": "Which OIDC provider will be used first (FR-162)?",
-  "Q15": "Is the second sign-in step required for everyone, or only for admins and approvers (FR-161)? May project admins invite people who have no account yet?",
-  "Q16": "May an AI member ever approve a gate (for example the AI reviewer on a low-risk gate), or never (FR-179)? *(Rev 13: the personal Assistant never decides on its own; it drafts for its user, FR-198.)*",
+  "Q14": "Which OIDC provider will be used first (FR-162)? Answered 2026-11-30: chosen when P33 starts; built to standard OIDC discovery, with no provider-specific code.",
+  "Q15": "Is the second sign-in step required for everyone? Answered 2026-11-30: required for the Admin, optional for Users; the Admin invites people by a link that expires after 7 days (FR-161, FR-241).",
+  "Q16": "May an AI member ever approve a gate? Answered 2026-11-30: never. AI members and Assistants may recommend; only a person approves (FR-179, FR-198).",
   "Q17": "How much memory may warm harnesses use by default (FR-204)? To be set from measurements in dev mode.",
-  "Q18": "Will agents build untrusted code from external repositories (which argues for strong isolation, FR-208, by default)?",
-  "Q19": "Do projects need to bring their own Dockerfiles, or is a registry image enough (FR-209)? Building images needs a builder (for example BuildKit) on the server.",
-  "Q20": "Will the server be bare-metal Linux, or a cloud VM (microVMs need KVM, which many cloud VMs don't offer)?"
+  "Q18": "Will agents build untrusted code? Answered 2026-11-30: assume so. Strong (gVisor) is recommended, chosen for the whole server; there is no per-project level (FR-208, FR-235).",
+  "Q19": "Dockerfiles or registry images? Answered 2026-11-30: registry images pinned by digest, plus a per-project setup script; Dockerfile builds later (FR-209).",
+  "Q20": "Bare metal or cloud VM? Answered 2026-11-30: plan for an ordinary cloud VM without KVM; gVisor works there, and its KVM mode is used where the host offers KVM. Firecracker is dropped (§15). The spike runs on a plain cloud VM; the KVM half waits for a KVM machine."
  }
 };

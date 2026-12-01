@@ -77,7 +77,7 @@ svg text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-ser
 <body>
 <main>
 <header>
-  <p class="kicker">Operational concept (OV-1) · draft for discussion · 2026-11-11 · per-user workspaces and setup in the browser added 2026-11-20</p>
+  <p class="kicker">Operational concept (OV-1) · draft for discussion · 2026-11-11 · per-user workspaces and setup in the browser added 2026-11-20; private per User, 2026-11-30</p>
   <h1>Many people explore a problem. A team of agents builds the answer.</h1>
   <p class="lede"><b>go-build-it is an application that builds applications.</b> Stakeholders with different, sometimes conflicting, aims work out what is needed while AI team members turn each agreed slice into working, evidenced software. What people learn from the software changes what they ask for next.</p>
 </header>
@@ -194,7 +194,7 @@ svg text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-ser
 </g>
 <text x="730" y="658" text-anchor="middle" class="t-a">Claude Code · Antigravity · OpenCode · Pi, running where a person can watch, stop and take over</text>
 <rect x="393" y="667" width="674" height="26" rx="8" class="pill-v"/>
-<text x="730" y="684" text-anchor="middle" class="t-a t-v">on a shared Linux server: each person's own isolated workspace for their Assistant and the agent work they start</text>
+<text x="730" y="684" text-anchor="middle" class="t-a t-v">on a shared server: each person's own User space, with a Workspace per project, walled off at the level the admin picks</text>
 
 <!-- releases -->
 <text x="1155" y="164" text-anchor="middle" class="t-a">releases</text>
@@ -265,16 +265,17 @@ svg text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-ser
   <div class="card"><span class="num">04</span><h3>People decide, agents do</h3><p>Agents interview, draft, build and review. People choose between options, approve baselines and approve releases.</p></div>
   <div class="card"><span class="num">05</span><h3>Small true slices</h3><p>Only a small, agreed slice is built at a time, end to end, test first. Working software arrives early and tests the understanding.</p></div>
   <div class="card"><span class="num">06</span><h3>Evidence, not assurance</h3><p>Each release carries the tests that ran, the screens against their mockups, and the record of who approved what.</p></div>
-  <div class="card next"><span class="num">07</span><h3>Everyone works in their own space</h3><p>On a shared server, each person's Assistant and the agents they direct run in that person's own isolated workspace. Agents run whatever code a project brings, so one person's work can never reach another's files, credentials or processes. Work leaves a workspace only through review.</p></div>
+  <div class="card next"><span class="num">07</span><h3>Everyone works in their own space</h3><p>Each person's projects are their own: their own clone, AI team, conversations and review gates, and people collaborate by pushing to GitHub or GitLab. On a shared server, everything a person has runs in their own <b>User space</b>, with a <b>Workspace</b> per project. Agents run whatever code a project brings, so the admin walls User spaces off: <b>Strong</b> (gVisor, recommended, no special hardware), <b>Container</b>, or <b>None</b> for a small team that trusts itself, chosen on purpose and with a warning that stays. Work leaves a User space only through the person's own review and the forge.</p></div>
 </div>
 
 <h2>How people reach it</h2>
-<p class="sub">One shared server holds the work and does the setup. People bring only a browser. Mockups: <a href="mockups/user-management.html#wizard">the setup wizard</a> · <a href="mockups/user-management.html#dev">dev mode and the Assistant</a> · <a href="mockups/user-management.html#take1">People &amp; access</a>.</p>
+<p class="sub">One shared server holds the work and does the setup. People bring only a browser. Mockups: <a href="mockups/user-management.html#server-setup">Server setup</a> · <a href="mockups/user-management.html#wizard">Personal setup</a> · <a href="mockups/user-management.html#dev">dev mode and the Assistant</a> · <a href="mockups/user-management.html#take1">People &amp; access</a>.</p>
 <div class="two">
-  <div class="card next"><h3>Sign in, and the server sets you up</h3><p>On first sign-in a wizard sets up your Assistant: choose Claude Code, Antigravity or Pi, sign it in inside a terminal shown on the page (a link becomes a button, a code goes in a paste box), or give an API key, then a test prompt proves it works. Skip it if you only answer and sign off; a <b>Set up</b> chip and a <b>Finish setting up</b> card stay until it's done, and a <b>Fix</b> button appears if a sign-in expires.</p></div>
+  <div class="card next"><h3>An admin sets the server up once</h3><p>Installing on a server ends with a one-time link. In the browser (or with <code>gbi server setup</code>) the reserved Admin account is secured and the level chosen for how strongly people's User spaces are walled off; everything else has a sensible default. go-build-it never runs as root: preparing the host is a few sudo commands it shows and then checks. People are go-build-it accounts, never accounts on the server.</p></div>
+  <div class="card next"><h3>Sign in, and the server sets you up</h3><p>On first sign-in <b>Personal setup</b> sets up your Assistant: choose Claude Code, Antigravity or Pi, sign it in inside a terminal shown on the page (a link becomes a button, a code goes in a paste box), or give an API key, then a test prompt proves it works. Skip it if you only answer and sign off; a <b>Set up</b> chip and a <b>Finish setting up</b> card stay until it's done, and a <b>Fix</b> button appears if a sign-in expires.</p></div>
   <div class="card next"><h3>Browser, phone or terminal: the same server</h3><p>The browser and the phone are the main way in. People who like terminals point the <code>gbi</code> CLI at the server (<code>gbi context use team</code>, <code>gbi login</code>) and can watch or take over their agents from there; their own AI tool can work with the server through <code>gbi mcp</code>. Nothing else is installed or configured on their machine.</p></div>
-  <div class="card"><h3>On your own machine</h3><p>Solo mode stays: one person, their own projects, no sign-in, still with the setup wizard for their Assistant. A solo project becomes a team project by importing its repository on the server.</p></div>
-  <div class="card"><h3>Decided against</h3><p>Running a shared server's agent work on people's laptops, and syncing a local copy with the server. The server holds the one record of tasks, answers and approvals; git carries the documents and code.</p></div>
+  <div class="card"><h3>On your own machine</h3><p>Solo mode stays: one person, their own projects, no sign-in, no Server setup, still with Personal setup for their Assistant; on Linux they may wall their own agents off too. A solo project becomes a team project by importing its repository on the server.</p></div>
+  <div class="card"><h3>Decided against</h3><p>Running a shared server's agent work on people's laptops, and syncing a local copy with the server. The server holds each person's own record of tasks, answers and approvals; git and the forge carry the documents and code between people.</p></div>
 </div>
 
 <h2>Where it stands</h2>
@@ -299,8 +300,8 @@ svg text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-ser
       <li><b>Scale:</b> a large system split into areas, each with its own glossary, owners and rules.</li>
       <li><b>Evidence packages:</b> the record assembled for whoever must authorise the system.</li>
       <li><b>A personal Assistant</b> for each person, always running while they work, the one they talk to everywhere.</li>
-      <li><b>Setup in the browser:</b> a wizard signs each person's harness in through a terminal on the page, or takes an API key; nothing to configure on their own machine.</li>
-      <li><b>Per-user workspaces:</b> on a shared Linux server, each person's own container or microVM with their Assistant, their agents' work, their worktrees and credentials, and limits on what it can use.</li>
+      <li><b>Setup in the browser:</b> Server setup once by an admin from a one-time link; Personal setup signs each person's harness in through a terminal on the page, or takes an API key; nothing to configure on their own machine.</li>
+      <li><b>User spaces:</b> on a shared server, each person's own User space with their Assistant, credentials and a Workspace per project, walled off at the level the admin picks (Strong, Container or None) with limits on what it can use.</li>
     </ul>
   </div>
 </div>

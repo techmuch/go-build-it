@@ -123,11 +123,12 @@ table.t tr.sel td { background:var(--acc-s); }
 
 <div class="rv-bar"><span class="rv-title">go-build-it · User management <small>Take 1 chosen · dev mode and the Assistant · static mockups · Nov 20, 2026</small></span>
   <a href="index.html">← All mockups</a><span class="rv-spacer"></span>
-  <a href="#shared">Shared: sign-in</a><a href="#take1">Take 1 · Admin console ✓</a><a href="#dev">D · Dev mode &amp; the Assistant</a><a href="#wizard">W · Setup wizard</a><a href="#take2">Take 2 · Project-first</a><a href="#take3">Take 3 · Stakeholders &amp; sign-off</a><a href="#compare">Compare</a><a href="#questions">Questions</a>
+  <a href="#shared">Shared: sign-in</a><a href="#take1">Take 1 · Admin console ✓</a><a href="#dev">D · Dev mode &amp; the Assistant</a><a href="#wizard">W · Personal setup</a><a href="#server-setup">V · Server setup</a><a href="#first-tab">P · Project first tab</a><a href="#take2">Take 2 · Project-first</a><a href="#take3">Take 3 · Stakeholders &amp; sign-off</a><a href="#compare">Compare</a><a href="#questions">Questions</a>
 </div>
 
 <div class="rv-intro">
   <p style="background:#e5f6ec;border:1px solid #a8dcc0;border-radius:8px;padding:10px 14px"><b>Decided Nov 20 (Q13, <a href="../decisions/ADR-016-users-dev-mode-assistant.md">ADR-016</a>):</b> <b>Take 1, the admin console</b>, is the design. <b>Section D</b> adds what comes first: <b>dev mode</b> with a user switcher, and a <b>personal Assistant</b> for every user. Takes 2 and 3 are kept as a record; Take 3's sign-off routes and access review return in a later phase on top of Take 1. Requirements <a href="../requirements.html">rev 13</a>, FR-190–FR-206. <b>Section W</b> (rev 15, FR-219–FR-228): the setup wizard that signs each person's harness in from the browser, and how an unfinished setup stays easy to find.</p>
+  <p class="note amb"><b>Rev 16 (2026-11-30):</b> the access model in takes 1–3 is withdrawn. Projects are private to one User and people collaborate on the Forge (<a href="../decisions/ADR-018-private-per-user.md">ADR-018</a>); there are no access roles, groups, grants or sign-off routes, only the reserved Admin (with read-only View as) and Users. The takes are kept as a record. Server setup (section V) and the setup wizard (section W) are current.</p>
   <p><b>What this is.</b> Requirements rev 12 add users, sign-in and per-project access control (<a href="../requirements.html">§4.4, FR-160–FR-189</a>). These are three takes on how it could look in Approach A. The two screens every take needs, signing in and the sign-in settings, are drawn once at the top. Each take then shows four screens. Pick one, or mix parts of them.</p>
   <p><b>Decisions already made (Nov 12):</b> one <b>shared go-build-it server</b> for everyone · <b>local accounts first</b>, OIDC required next (provider not chosen) · in multi-user mode <b>loopback is not trusted</b> unless a setting says so, and the setting names the user it signs in as · <b>custom roles</b> from the start, as flexible as custom artifact tabs.</p>
   <p><b>One idea runs through all three:</b> a <b>team role</b> is the job someone does on a project (PM, developer, QA…), filled by a person or an AI. An <b>access role</b> is what they're allowed to do (view, comment, approve, release…). Maria can be the project's <i>reviewer</i> and hold <i>Approver</i> access. AI members get access roles too, and can never hold more than the person who directs them.</p>
@@ -700,7 +701,7 @@ allow = [<span class="s">"view"</span>, <span class="s">"comment"</span>, <span 
 </section>
 
 <!-- ================= W: SETUP WIZARD ================= -->
-<div class="take t1" id="wizard"><span class="tag" style="background:#c2410c">W · rev 15</span><h2>Setup wizard: nothing to configure on your own machine</h2>
+<div class="take t1" id="wizard"><span class="tag" style="background:#c2410c">W · rev 15</span><h2>Personal setup: nothing to configure on your own machine</h2>
 <p>On first sign-in, the server sets up each person's Assistant with them, in the browser (FR-219–FR-225). The harness is signed in inside a terminal shown on the page; where that can't work, an API key is the fallback. The wizard can be skipped, and what's left stays visible and easy to find everywhere (FR-222, FR-228). A shared server starts in multi-user mode with <b>Per user</b> credentials; Shared is an admin option (FR-163, FR-200).</p></div>
 
 <section class="view" id="um-W1">
@@ -808,6 +809,205 @@ allow = [<span class="s">"view"</span>, <span class="s">"comment"</span>, <span 
       </div>
     </div>
   </div></div></div>
+</section>
+
+<!-- ================= V: SERVER SETUP ================= -->
+<div class="take t1" id="server-setup"><span class="tag" style="background:#7c3aed">V · rev 16</span><h2>Server setup: an admin gets the server running, once</h2>
+<p>Installing on a shared server ends with a one-time link. The person setting it up opens it, secures the reserved <b>Admin</b> account (FR-241) and works through the steps, in the browser or with <span class="mono">gbi server setup</span> (FR-229–FR-234). Only two steps block inviting people: the Admin account, and an explicit choice of <b>isolation level</b>: None, Container or Strong (FR-235). go-build-it never runs as root: preparing the host is a set of sudo commands it shows and then checks (FR-232). This is separate from each person's <b>Personal setup</b> (section W). Solo mode on a workstation has no Server setup and no Admin. <i>Rev 16 (ADR-018): every User's credentials are their own, so there is no "who pays" step; the wall goes around each User's <b>User space</b>, with a <b>Workspace</b> per Project inside it.</i></p></div>
+
+<section class="view" id="um-V1">
+  <header><span class="num">V1</span><h2>The one-time link and the Admin account</h2><span class="req">FR-229</span><span class="req">FR-230</span><span class="req">FR-231</span></header>
+  <p class="look"><b>Look for:</b> the install ends with a link, not a list of things to configure. The link works once and expires; a lost one is replaced from the server. The steps down the side say which two are required before anyone can be invited; the rest already have defaults.</p>
+  <div class="scroll"><div class="frame"><div class="chrome"><i></i><i></i><i></i><span class="url">gbi.acme.internal/server-setup</span></div>
+  <div class="app"><aside class="side"><div class="brand"><b>gb</b>go-build-it</div><div class="sep">Server setup</div><a class="on">1 · Admin account <span class="badge">required</span></a><a>2 · Isolation level <span class="badge">required</span></a><a>3 · Remote access</a><a>4 · Sign-in rules</a><a>5 · Archetypes &amp; standards</a><a>6 · Limits</a><div class="foot">v2026.12 · gbi.acme.internal</div></aside>
+    <div class="main">
+      <div class="topbar"><h1>Set up this server</h1><span class="grow"></span><span class="small muted">Link used · expires in 23 h</span></div>
+      <div class="content">
+        <div class="row">
+          <div class="card" style="width:380px;padding:0;overflow:hidden">
+            <div class="row c small" style="padding:8px 12px;background:#0f1720;color:#9fb0bf">On the server, after installing</div>
+            <div class="code" style="border-radius:0;min-height:230px;white-space:pre-wrap;word-break:break-all"><span class="c">$</span> curl -fsSL https://…/install.sh | sh -s -- --server
+<span class="c">…</span>
+<span class="s">✓ go-build-it 2026.12.1 is running as the server account gbi</span>
+<span class="s">✓ multi-user mode</span>
+
+Finish setting up in your browser:
+<span class="k">https://gbi.acme.internal/server-setup?code=7KQ-M4P-XZ2</span>
+
+<span class="c">The link works once and expires in 24 hours.
+Lost it? Run: gbi server setup link</span></div>
+          </div>
+          <div class="card grow"><h3>1 · Secure the Admin account</h3>
+            <div class="small muted" style="margin:-4px 0 12px">The reserved <b>admin</b> account runs the server: Users, Server settings, Archetypes and standards. It has no projects of its own; sign in as yourself to build.</div>
+            <div class="field"><label>Account</label><span class="inp">admin <span class="muted">(reserved)</span></span></div>
+            <div class="field" style="margin-top:8px"><label>Recovery email</label><span class="inp">it-ops@acme.com</span></div>
+            <div class="field" style="margin-top:8px"><label>Password</label><span class="inp">••••••••••••••</span></div>
+            <div class="field" style="margin-top:8px"><label>Second step (always required for the Admin)</label><div class="row c" style="gap:8px"><span class="opt on"><span class="radio on"></span>Passkey</span><span class="opt"><span class="radio"></span>Authenticator app</span></div></div>
+            <div class="row c" style="margin-top:14px"><span class="small muted">Or from the CLI: <span class="mono">gbi server setup admin</span></span><span class="grow"></span><span class="btn p">Save and continue</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div></div></div>
+</section>
+
+<section class="view" id="um-V2">
+  <header><span class="num">V2</span><h2>Isolation level: the strongest the host supports, or None on purpose</h2><span class="req">FR-235</span><span class="req">FR-232</span><span class="req">FR-238</span></header>
+  <p class="look"><b>Look for:</b> each level shows whether this host is ready for it. Strong is recommended but needs the host prepared, so the commands are right there, explained, to run with sudo; <b>Check again</b> runs the doctor. go-build-it doesn't ask for root. None is always available, but choosing it means typing the server's name to acknowledge what it means.</p>
+  <div class="scroll"><div class="frame"><div class="chrome"><i></i><i></i><i></i><span class="url">gbi.acme.internal/server-setup/isolation</span></div>
+  <div class="app"><aside class="side"><div class="brand"><b>gb</b>go-build-it</div><div class="sep">Server setup</div><a>1 · Admin account ✓</a><a class="on">2 · Isolation level <span class="badge">required</span></a><a>3 · Remote access</a><a>4 · Sign-in rules</a><a>5 · Archetypes &amp; standards</a><a>6 · Limits</a><div class="foot">v2026.12 · gbi.acme.internal</div></aside>
+    <div class="main">
+      <div class="topbar"><h1>How should people's User spaces be walled off?</h1><span class="grow"></span><span class="me"><span class="av h1">DF</span>david</span></div>
+      <div class="content">
+        <div class="small muted" style="margin:-4px 0 10px">Everyone gets their own <b>User space</b>: their Assistant, their harness sign-ins and a Workspace for each of their projects. The level decides how strongly User spaces are kept apart from each other and from this server; nothing inside one is walled off. You can change it later.</div>
+        <div class="row wrap">
+          <div class="opt on grow" style="align-items:flex-start"><span class="radio on"></span><div><b>Strong</b> <span class="chip blue">recommended</span><div class="small muted">Each User space runs under gVisor, its own kernel in user space. Best when agents build code nobody has read. Works on ordinary cloud VMs.</div><div class="small" style="margin-top:4px"><span class="chip amb">host needs 3 steps</span></div></div></div>
+          <div class="opt grow" style="align-items:flex-start"><span class="radio"></span><div><b>Container</b><div class="small muted">Rootless containers. Faster for builds; shares the host's kernel.</div><div class="small" style="margin-top:4px"><span class="chip amb">host needs steps 1–2</span></div></div></div>
+          <div class="opt grow" style="align-items:flex-start"><span class="radio"></span><div><b>None</b><div class="small muted">Agents run on the server as the gbi account, as on a workstation. For a small team that trusts itself and its code.</div><div class="small" style="margin-top:4px"><span class="chip grn">ready</span></div></div></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <div class="card grow" style="padding:0;overflow:hidden">
+            <div class="row c small" style="padding:8px 12px;background:#0f1720;color:#9fb0bf">Run these on the server as an admin with sudo · <span class="grow"></span><span class="chip" style="background:#22303c;color:#cdd8e1">Copy all</span></div>
+            <div class="code" style="border-radius:0;white-space:pre-wrap;word-break:break-all"><span class="c"># 1. Give the server account (gbi) its own range of user IDs for workspaces</span>
+sudo usermod --add-subuids 200000-265535 --add-subgids 200000-265535 gbi
+<span class="c"># 2. Let it set CPU and memory limits on its workspaces</span>
+sudo mkdir -p /etc/systemd/system/user@.service.d
+printf '[Service]\nDelegate=cpu io memory pids\n' | sudo tee /etc/systemd/system/user@.service.d/delegate.conf
+sudo systemctl daemon-reload
+<span class="c"># 3. Install gVisor (runsc) from gVisor's package repository</span>
+sudo apt-get install -y runsc</div>
+          </div>
+          <div class="card" style="width:300px"><h3>Host check</h3>
+            <div class="chk small" style="display:flex;flex-direction:column;gap:6px">
+              <span><span class="chip red">missing</span> subordinate IDs for gbi</span>
+              <span><span class="chip red">missing</span> cgroups v2 delegation</span>
+              <span><span class="chip red">missing</span> runsc</span>
+              <span><span class="chip grn">ok</span> user namespaces</span>
+              <span><span class="chip">no KVM</span> fine: gVisor doesn't need it</span></div>
+            <div class="row c" style="margin-top:12px"><span class="btn">Check again</span><span class="grow"></span><span class="btn p" style="opacity:.45">Use Strong</span></div></div>
+        </div>
+        <div class="note red small" style="margin-top:12px"><b>Choosing None?</b> Everyone's agents will be able to read each other's work and harness sign-ins, and this server's data. Type <span class="mono">gbi.acme.internal</span> to confirm. This warning stays in Settings, People &amp; access and the doctor for as long as None is set.</div>
+      </div>
+    </div>
+  </div></div></div>
+</section>
+
+<section class="view" id="um-V3">
+  <header><span class="num">V3</span><h2>Later: what's left, and changing the level</h2><span class="req">FR-231</span><span class="req">FR-236</span><span class="req">FR-234</span></header>
+  <p class="look"><b>Look for:</b> Server setup stays findable until every step has been looked at, the same way Personal setup does. Here the team started at None, then the host was prepared and the admin switched to Strong: running work isn't interrupted, and each User space moves at its next start, keeping its files and sign-ins.</p>
+  <div class="scroll"><div class="frame"><div class="chrome"><i></i><i></i><i></i><span class="url">gbi.acme.internal/settings/workspaces</span></div>
+  <div class="app"><aside class="side"><div class="brand"><b>gb</b>go-build-it</div><a>Projects <span class="badge n">2</span></a><a>Questions</a><a>Sessions</a><a>Queue</a><a>Reviews</a><div class="sep">Organization</div><a>Archetypes</a><a>Standards</a><a>People &amp; access</a><a>History</a><div class="sep">System</div><a class="on">Settings</a><a>Learn</a><a>Docs</a><div class="foot">v2026.12 · gbi.acme.internal</div></aside>
+    <div class="main">
+      <div class="topbar"><h1>Server settings · User spaces</h1><span class="search">Search, run a command…  ⌘K</span><span class="ast"><span class="dot grn"></span>Assistant · ready</span><span class="me"><span class="av h1">DF</span>david</span></div>
+      <div class="content">
+        <div class="card" style="border:1.5px solid #d9c8f7;background:#faf7ff"><div class="row c"><div class="grow"><b>Server setup incomplete</b> <span class="small muted">· 4 of 6 looked at</span>
+          <div class="row wrap small" style="gap:14px;margin-top:6px"><span>✓ Admin account</span><span>✓ Isolation level</span><span>✓ Remote access</span><span><span class="cb"></span> Sign-in rules <span class="muted">(default in use)</span></span><span><span class="cb"></span> Limits <span class="muted">(default in use)</span></span></div></div>
+          <span class="btn p">Continue Server setup</span></div></div>
+        <div class="card"><h3>Isolation level</h3>
+          <div class="row c small" style="gap:10px"><span>Was <b>None</b> until today</span><span>→</span><span class="chip blue">Strong</span><span class="muted">changed by david · 10:42 · host checks pass</span><span class="grow"></span><span class="btn sm">Change…</span></div>
+          <table style="margin-top:12px;border-spacing:14px 6px;margin-left:-14px"><tr><th>User space</th><th>Level now</th><th>State</th><th></th></tr>
+            <tr><td>david</td><td><span class="chip blue">Strong</span></td><td>running · Assistant ready</td><td></td></tr>
+            <tr><td>maria</td><td><span class="chip">None</span></td><td>running · Forge on T-14</td><td><span class="chip amb">restart to apply</span> <span class="small muted">at its next start</span></td></tr>
+            <tr><td>sam</td><td><span class="chip">None</span></td><td>stopped</td><td><span class="chip amb">restart to apply</span></td></tr></table>
+          <div class="small muted" style="margin-top:10px">Files, clones and harness sign-ins move with each User space. Nothing running is stopped. Every change is recorded in History.</div></div>
+        <div class="row">
+          <div class="card grow"><h3>Elsewhere</h3><div class="small" style="display:flex;flex-direction:column;gap:6px"><span>People &amp; access → the same <b>Server setup incomplete</b> card</span><span><span class="mono">gbi doctor</span> → <b>server.setup</b>: 2 steps not looked at</span><span><span class="mono">gbi server setup</span> → the same steps from the CLI</span></div></div>
+          <div class="card grow"><h3>While the level was None</h3><div class="note red small">Isolation level is <b>None</b>: everyone's agents can read each other's work and harness sign-ins. <a>Change</a></div><div class="small muted" style="margin-top:6px">Shown on this page, in People &amp; access and by the doctor, for as long as None is set.</div></div>
+        </div>
+      </div>
+    </div>
+  </div></div></div>
+</section>
+
+<div class="take t1" id="first-tab"><span class="tag" style="background:#7c3aed">P · rev 16</span><h2>A Project's first tab: chat with the Project Manager</h2>
+<p>A Project opens on a full chat with its <b>Project Manager</b>, the chat view of its pane with a switch to its terminal (FR-251). A column on the right holds the Team: its state, <b>Spin up</b> and <b>Spin down</b> (FR-247, FR-248), each AI member, <b>Open team terminal</b> and the <span class="mono">gbi workspace attach</span> command to copy, then <b>Needs you</b>. The roadmap, releases and repository move to an <b>Overview</b> tab after it. <i>Chosen 2026-11-30 from three variants built in the real app (chat with a side column, a cockpit with every terminal always showing, and a messenger-style feed); the prototype is kept on the <span class="mono">prototype/project-first-tab</span> branch.</i></p></div>
+
+<section class="view" id="um-P1">
+  <header><span class="num">P1</span><h2>The Team is up: chat first, the Team at the side</h2><span class="req">FR-251</span><span class="req">FR-247</span><span class="req">FR-66</span></header>
+  <p class="look"><b>Look for:</b> the conversation gets the page. Questions, gates and spin-ups appear in the chat as small events where they happened, and each opens its own page. The Team's state and every member's state are visible without leaving the chat. <b>Terminal</b> at the top right shows the Project Manager's own pane; the whole Team's terminals are one button away.</p>
+  <div class="scroll"><div class="frame"><div class="chrome"><i></i><i></i><i></i><span class="url">gbi.acme.internal/projects/ledgerly</span></div>
+  <div class="app"><aside class="side"><div class="brand"><b>gb</b>go-build-it</div><a class="on">Projects <span class="badge n">2</span></a><a>Questions <span class="badge">1</span></a><a>Sessions <span class="badge n">1</span></a><a>Queue</a><a>Reviews</a><div class="sep">Organization</div><a>Archetypes</a><a>Standards</a><a>History</a><div class="sep">System</div><a>My settings</a><a>Learn</a><a>Docs</a><div class="foot">v2026.12 · gbi.acme.internal</div></aside>
+    <div class="main">
+      <div class="topbar"><h1><span class="crumb">Projects / </span>ledgerly</h1><span class="chip acc">Implementation</span><span class="search">Search, run a command…  ⌘K</span><span class="ast"><span class="dot grn"></span>Assistant · ready</span><span class="me"><span class="av h1">DF</span>david</span></div>
+      <div class="tabs"><span class="on">Project Manager</span><span>Overview</span><span>Artifacts</span><span>Team</span><span>Queue</span><span>Sessions</span><span>Releases</span><span>History</span><span>Settings</span></div>
+      <div class="row" style="gap:0;flex:1;min-height:560px">
+        <div class="grow" style="padding:14px 20px;display:flex;flex-direction:column;gap:10px">
+          <div class="row c"><span class="av ai a1">PM</span><div><b>Project Manager</b><div class="small muted">resumes its conversation each time the Team spins up</div></div><span class="grow"></span><span class="seg"><span class="on">Chat</span><span>Terminal</span></span></div>
+          <div style="display:flex;flex-direction:column;gap:10px;flex:1">
+            <div style="align-self:center" class="chip">Team spun down automatically after 30 minutes idle · 09:12</div>
+            <div class="row" style="gap:8px"><span class="av ai a1">PM</span><div class="grow" style="background:var(--bg);border-radius:8px;padding:7px 10px">Morning. M2 has 3 tasks left. Dev finished "harness adapters" overnight; Lens wants one change before it merges.<div class="small muted">09:40</div></div></div>
+            <div style="align-self:center" class="chip red">Question from Dev: "Should the adapter retry on 429s or surface them?" · 09:41 · <a class="l">Answer ›</a></div>
+            <div class="row" style="gap:8px"><span class="av h1">DF</span><div class="grow" style="background:var(--acc-s);border-radius:8px;padding:7px 10px">Retry twice with backoff, then surface it. What else is blocking the gate?<div class="small muted">09:44</div></div></div>
+            <div class="row" style="gap:8px"><span class="av ai a1">PM</span><div class="grow" style="background:var(--bg);border-radius:8px;padding:7px 10px">Nothing else. Once Lens re-reviews, the "Adapter demo" gate is ready for you. I'll queue the re-review now.<div class="small muted">09:44</div></div></div>
+            <div style="align-self:center" class="chip grn">Team spun up by you · 10:01</div>
+            <div style="align-self:center" class="chip amb">Review gate ready: ◆ Adapter demo · 10:02 · <a class="l">Open gate ›</a></div>
+          </div>
+          <div class="row c" style="border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff"><span class="grow muted">Message the Project Manager…</span><span class="btn p">Send</span></div>
+        </div>
+        <aside style="width:300px;border-left:1px solid var(--line);background:var(--card);padding:14px;display:flex;flex-direction:column;gap:16px">
+          <div><div class="row c" style="margin-bottom:8px"><b class="small muted" style="text-transform:uppercase;letter-spacing:.05em">Team</b><span class="grow"></span><span class="chip grn">● Team up</span></div>
+            <div class="row c" style="gap:6px;margin-bottom:10px"><span class="btn sm">■ Spin down</span><span class="btn sm">▤ Open team terminal</span></div>
+            <table class="t small"><tr><td><span class="who"><span class="av ai a1" style="width:20px;height:20px;font-size:9px">PM</span>Project Manager</span></td><td style="text-align:right"><span class="chip grn">idle</span></td></tr>
+              <tr><td><span class="who"><span class="av ai a2" style="width:20px;height:20px;font-size:9px">De</span>Dev</span></td><td style="text-align:right"><span class="chip acc">working</span></td></tr>
+              <tr><td><span class="who"><span class="av ai a5" style="width:20px;height:20px;font-size:9px">Le</span>Lens</span></td><td style="text-align:right"><span class="chip grn">idle</span></td></tr>
+              <tr><td><span class="who"><span class="av ai a4" style="width:20px;height:20px;font-size:9px">Ar</span>Architect</span></td><td style="text-align:right"><span class="chip grn">idle</span></td></tr></table>
+            <div class="row c small" style="gap:6px;margin-top:8px"><span class="btn sm">⧉ Copy command</span><span class="mono muted">gbi workspace attach ledgerly</span></div></div>
+          <div><b class="small muted" style="text-transform:uppercase;letter-spacing:.05em">Needs you</b>
+            <div class="small" style="display:flex;flex-direction:column;gap:8px;margin-top:8px"><span><span class="chip red">Blocking</span> Should the adapter retry on 429s?</span><span><span class="chip amb">gate</span> Adapter demo</span></div></div>
+          <div class="small muted">Roadmap, releases and repository are on the <a class="l">Overview</a> tab.</div>
+        </aside>
+      </div>
+    </div>
+  </div></div></div>
+</section>
+
+<section class="view" id="um-P2">
+  <header><span class="num">P2</span><h2>Open team terminal: the whole herdr workspace, live</h2><span class="req">FR-251</span><span class="req">FR-247</span><span class="req">FR-214</span></header>
+  <p class="look"><b>Look for:</b> the team terminal slides up over the bottom of the chat, so the conversation and the Team column stay in view above it. Every member's pane is there, read-only until you take control of one (FR-66). Here a server limit is reached: the Project Manager started first and the others wait for a slot, and the page says so (FR-247).</p>
+  <div class="scroll"><div class="frame"><div class="chrome"><i></i><i></i><i></i><span class="url">gbi.acme.internal/projects/ledgerly</span></div>
+  <div class="app"><aside class="side"><div class="brand"><b>gb</b>go-build-it</div><a class="on">Projects <span class="badge n">2</span></a><a>Questions</a><a>Sessions</a><a>Queue</a><a>Reviews</a><div class="sep">Organization</div><a>Archetypes</a><a>Standards</a><a>History</a><div class="sep">System</div><a>My settings</a><a>Learn</a><a>Docs</a><div class="foot">v2026.12 · gbi.acme.internal</div></aside>
+    <div class="main">
+      <div class="topbar"><h1><span class="crumb">Projects / </span>ledgerly</h1><span class="chip acc">Implementation</span><span class="search">Search, run a command…  ⌘K</span><span class="me"><span class="av h1">DF</span>david</span></div>
+      <div class="tabs"><span class="on">Project Manager</span><span>Overview</span><span>Artifacts</span><span>Team</span><span>Queue</span><span>Sessions</span><span>Releases</span><span>History</span><span>Settings</span></div>
+      <div class="row" style="gap:0;min-height:150px">
+        <div class="grow" style="padding:14px 20px;display:flex;flex-direction:column;gap:10px">
+          <div class="row c"><span class="av ai a1">PM</span><b>Project Manager</b><span class="grow"></span><span class="seg"><span class="on">Chat</span><span>Terminal</span></span></div>
+          <div style="align-self:center" class="chip amb">Team spun up by you · server limit: Project Manager first, 3 waiting for a slot · 10:01</div>
+        </div>
+        <aside style="width:300px;border-left:1px solid var(--line);background:var(--card);padding:14px"><div class="row c"><b class="small muted" style="text-transform:uppercase;letter-spacing:.05em">Team</b><span class="grow"></span><span class="chip grn">● Team up</span></div>
+          <div class="small" style="margin-top:8px">1 running · 3 waiting for a slot</div></aside>
+      </div>
+      <div style="border-top:2px solid var(--acc);background:var(--card);padding:12px;box-shadow:0 -8px 24px rgba(0,0,0,.08)">
+        <div class="row c" style="margin-bottom:8px"><b>Team terminal</b><span class="small muted">herdr workspace · ledgerly</span><span class="grow"></span><span class="btn sm">⧉ Copy command</span><span class="btn sm">✕ Close</span></div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+          <div><div class="row c small" style="background:#1b252e;color:#a9b7c3;padding:5px 8px;border-radius:6px 6px 0 0">● Project Manager<span class="grow"></span>idle</div><div class="code" style="border-radius:0 0 6px 6px;height:170px;white-space:pre-wrap">● Reading docs/tracker/plan.md
+● Queued: "Lens re-review" (task 41)
+&gt; Waiting for david…</div></div>
+          <div><div class="row c small" style="background:#1b252e;color:#a9b7c3;padding:5px 8px;border-radius:6px 6px 0 0">● Dev<span class="grow"></span>waiting for a slot</div><div class="code" style="border-radius:0 0 6px 6px;height:170px;white-space:pre-wrap;color:#6f8190">waiting for a slot (server limit on warm harnesses reached)</div></div>
+          <div><div class="row c small" style="background:#1b252e;color:#a9b7c3;padding:5px 8px;border-radius:6px 6px 0 0">● Lens<span class="grow"></span>waiting for a slot</div><div class="code" style="border-radius:0 0 6px 6px;height:170px;white-space:pre-wrap;color:#6f8190">waiting for a slot</div></div>
+          <div><div class="row c small" style="background:#1b252e;color:#a9b7c3;padding:5px 8px;border-radius:6px 6px 0 0">● Architect<span class="grow"></span>waiting for a slot</div><div class="code" style="border-radius:0 0 6px 6px;height:170px;white-space:pre-wrap;color:#6f8190">waiting for a slot</div></div>
+        </div>
+      </div>
+    </div>
+  </div></div></div>
+</section>
+
+<section class="view" id="um-P3">
+  <header><span class="num">P3</span><h2>Spinning down, and a Team that is down</h2><span class="req">FR-248</span><span class="req">FR-249</span><span class="req">FR-250</span></header>
+  <p class="look"><b>Look for:</b> spinning down while work runs asks first, and the safe choice is the default. A Team that is down still shows its chat: Conversations are kept, and sending a message spins the Team up (FR-250). The column says what spinning up will do.</p>
+  <div class="row wrap" style="gap:18px;align-items:flex-start">
+    <div class="frame" style="width:520px"><div class="chrome"><i></i><i></i><i></i><span class="url">Spin down</span></div>
+      <div class="app" style="display:block;min-height:0;padding:20px;background:#fff;font:13.5px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+        <h3 style="margin:0 0 8px;font-size:16px">Spin down the Team?</h3>
+        <p class="small" style="margin:0 0 14px">Dev is working on task 41. Conversations are always kept, so the next spin-up resumes them.</p>
+        <div class="row c" style="justify-content:flex-end;gap:8px"><span class="btn">Cancel</span><span class="btn d">Stop now</span><span class="btn p">Wait for running work, then spin down</span></div>
+        <p class="small muted" style="margin:12px 0 0">Stop now interrupts the sessions and marks them interrupted. Both are recorded in History with who did it.</p></div></div>
+    <div class="frame" style="width:320px"><div class="chrome"><i></i><i></i><i></i><span class="url">… Team column, Team down</span></div>
+      <div class="app" style="min-height:0;padding:14px;background:#fff;font:13.5px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;display:flex;flex-direction:column;gap:10px">
+        <div class="row c"><b class="small muted" style="text-transform:uppercase;letter-spacing:.05em">Team</b><span class="grow"></span><span class="chip">○ Team down</span></div>
+        <div class="row c" style="gap:6px"><span class="btn sm p">▶ Spin up</span><span class="btn sm">▤ Open team terminal</span></div>
+        <div class="small muted">Spun down automatically after 30 minutes with nothing running and nobody watching (My settings). Spinning up opens the herdr workspace and starts 4 AI members, each resuming its conversation.</div>
+        <div class="small" style="border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--m)">Message the Project Manager (this spins the Team up)…</div></div></div>
+  </div>
 </section>
 
 <!-- ================= COMPARE ================= -->
