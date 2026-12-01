@@ -1,6 +1,6 @@
 # go-build-it — Phased delivery plan
 
-Status: Draft · 2026-11-20 · Based on [requirements rev 10](../requirements.md) and [Approach A mockups, archived](../mockups/archive/a-mission-control/desktop.html) · [screens as built](../mockups/index.html) · Live status: [tracker](index.html)
+Status: Draft · 2026-11-30 · Based on [requirements rev 10](../requirements.md) and [Approach A mockups, archived](../mockups/archive/a-mission-control/desktop.html) · [screens as built](../mockups/index.html) · Live status: [tracker](index.html)
 
 ## 1. How this plan is built
 
@@ -51,14 +51,14 @@ Status: Draft · 2026-11-20 · Based on [requirements rev 10](../requirements.md
 | P24 | Model discovery & landing link |  | 6 | 8 | ◆ Model picker review |
 | P25 | Phones get the mobile UI |  | 7 | 7 | ◆ Phone review |
 | P26 | Harnesses that work in herdr |  | 14 | 22 | ◆ Harness check |
-| P27 | Dev mode and users |  | 11 | 37 | ◆ Two users in dev mode |
-| P28 | The personal Assistant, the setup wizard and warm harnesses |  | 14 | 49 | ◆ Two Assistants at work |
-| P29 | Sign-in |  | 11 | 32 | ◆ Sign-in review |
-| P30 | People & access (the admin console) |  | 8 | 32 | ◆ Access review by the owner |
-| P31 | Harness credentials |  | 6 | 16 | ◆ Credentials review |
-| P32 | Sign-off routes and access review |  | 6 | 21 | ◆ Sign-off rehearsal |
+| P27 | Dev mode and users |  | 11 | 32 | ◆ Two users in dev mode |
+| P28 | The personal Assistant, the setup wizard and warm harnesses |  | 17 | 63 | ◆ Two Assistants at work |
+| P29 | Sign-in |  | 16 | 52 | ◆ Sign-in review |
+| P30 | Users, View as and settings (the admin console) |  | 5 | 25 | ◆ Access review by the owner |
+| P31 | Harness credentials |  | 5 | 15 | ◆ Credentials review |
+| P32 | Sign-off records |  | 2 | 6 | ◆ Sign-off rehearsal |
 | P33 | Single sign-on (OIDC) |  | 3 | 12 | ◆ SSO sign-in |
-| P34 | Per-user workspaces on a Linux server |  | 12 | 54 | ◆ Two users, two workspaces |
+| P34 | User spaces and isolation levels |  | 17 | 67 | ◆ Two users, two workspaces |
 
 ## 3. Critical path
 
@@ -659,16 +659,16 @@ The longest rev 2 chain ran through the **harness spike (P0-04, Q2)**, the adapt
 | Task | Size | Requirements | Approach A views | Depends on |
 |---|---|---|---|---|
 | **P27-01** Users table and store: ID, name, email, status, created and last seen; history points at user IDs | M | FR-160, FR-169 | UM-1a | P26-14 |
-| **P27-02** Permissions, built-in access roles and grants per project (users, groups later, AI members); project default and private projects | L | FR-172, FR-173, FR-177 | UM-1b, UM-1c | P27-01 |
-| **P27-03** Every route declares its permission in the route table; one check for UI, CLI and MCP; denials name the missing permission | L | FR-185, FR-30, FR-31 | — | P27-02 |
+| **P27-03** Every route declares its permission in the route table; one check for UI, CLI and MCP; denials name the missing permission | L | FR-185, FR-30, FR-31 | — | — |
 | **P27-04** AI members checked the same way, with their archetype's ceiling; acting for a person gets both their permissions | M | FR-179 | — | P27-03 |
 | **P27-05** Solo and multi-user modes; at least one Owner always | S | FR-163, FR-188 | UM-S2 | P27-01 |
 | **P27-06** Dev mode: gbi serve --dev, refused while reachable from other machines, shown in doctor and Settings | S | FR-190 | UM-D1 | P27-05 |
 | **P27-07** Dev bar on every desktop and phone screen; switch user in one click and gbi dev as USER | M | FR-191 | UM-D1 | P27-06, P27-03 |
 | **P27-08** Two dev users on first start; add more from the bar | S | FR-192 | UM-D1 | P27-07 |
-| **P27-09** Dev actions recorded as the user, marked dev with who switched; the bar explains the last allow or deny | M | FR-193, FR-186, FR-178 | UM-D1 | P27-07 |
-| **P27-10** Per-user inbox, projects and pins follow the acting user | M | FR-170 | UM-1d | P27-07 |
-| **P27-11** Tests (route permission table, dev bar UAT for two users), docs, CHANGELOG, release | M | FR-133, FR-130, NFR-23 | UM-D1 | P27-08, P27-09, P27-10, P27-04 |
+| **P27-09** Dev actions recorded as the user, marked dev with who switched; the bar explains the last allow or deny (whose request, and whether an AI member may) | M | FR-193, FR-186 | UM-D1 | P27-07 |
+| **P27-10** Per-user inbox, projects and pins follow the acting user; nothing of another user's shown | M | FR-170 | UM-1d | P27-07 |
+| **P27-12** Use GLOSSARY.md's words in code, UI, CLI and docs: AI member (not persona), Archetype, Review assessment (not Lens review; Lens is only a name), Team role, User space and Workspace | M | FR-26, FR-179 | — | P26-14 |
+| **P27-11** Tests (route permission table, dev bar UAT for two users), docs, CHANGELOG, release | M | FR-133, FR-130, NFR-23 | UM-D1 | P27-04, P27-08, P27-09, P27-10, P27-12 |
 
 ### P28 · The personal Assistant, the setup wizard and warm harnesses
 
@@ -684,19 +684,22 @@ The longest rev 2 chain ran through the **harness spike (P0-04, Q2)**, the adapt
 | Task | Size | Requirements | Approach A views | Depends on |
 |---|---|---|---|---|
 | **P28-01** Assistant archetype (system-wide); each user's Assistant made from it; tuning and harness/model choice in the profile | M | FR-195, FR-12b | UM-D3 | P27-11 |
-| **P28-02** Assistant always running while its user is signed in or switched to; own herdr pane per user; idle stop; conversation resumed | M | FR-196 | UM-D3 | P28-01 |
+| **P28-02** Assistant always running while its user is signed in or switched to; own herdr pane in the user's User space; idle stop; conversation resumed | M | FR-196 | UM-D3 | P28-01 |
 | **P28-03** Assistant status chip on every desktop and phone screen; the Assistant panel | M | FR-197 | UM-D2 | P28-02 |
 | **P28-04** Every side chat talks to your Assistant (artifacts, archetypes, standards, persona coach, Learn) | L | FR-194 | UM-D2 | P28-03 |
 | **P28-05** Assistant acts with its user's permissions and a token bound to both; drafts decisions for the user to confirm | M | FR-198, FR-199, FR-167 | UM-D2 | P28-02, P27-04 |
-| **P28-06** Warm harnesses: Assistants and members of projects with queued work kept started within count and memory limits; Settings shows each with memory · waits on Q17 | L | FR-204 | UM-D4 | P28-02 |
+| **P28-06** Warm harnesses: each signed-in user's Assistant and the Teams that are spun up, within count and memory limits · waits on Q17 | L | FR-204 | UM-D4 | P28-02 |
 | **P28-07** Measure start and reply times and memory per harness; set the defaults; NFR-24 in the harness check · waits on Q17 | S | NFR-24, NFR-23 | UM-D4 | P28-06 |
 | **P28-09** Spike: sign Claude Code, Antigravity and Pi in through a web terminal on a server; record which need an API key | S | FR-220, FR-221 | UM-W2 | P27-11 |
 | **P28-10** Setup wizard: choose a harness, sign it in in a terminal on the page (link as a button, paste box), detect success by checking the harness; only its owner sees the terminal | L | FR-219, FR-220, FR-224 | UM-W1, UM-W2 | P28-09, P28-02 |
 | **P28-11** Check step: a test prompt, a model that works on the person's plan; API key fallback | M | FR-219, FR-221, FR-205 | UM-W3 | P28-10 |
 | **P28-12** Skip, the Set up chip and the Finish setting up checklist (home, profile, phone); Fix when a sign-in expires, with an inbox item | M | FR-222, FR-223 | UM-W4 | P28-10, P28-03 |
+| **P28-15** Spin up a Project's Team: open its herdr workspace, start every AI member resuming its Conversation, PM first when limits bind; gbi team up and MCP | M | FR-247, FR-204 | — | P28-06 |
+| **P28-16** Spin down: wait for running work (default) or stop now, sessions marked interrupted; Conversations kept | S | FR-248 | — | P28-15 |
+| **P28-17** Idle spin-down (My settings, default 30 minutes, capped by Server settings); the PM may spin its Team down with gbi team down; queued work spins members up; all recorded | M | FR-249, FR-250 | — | P28-16 |
+| **P28-18** A Project's first tab: chat with the Project Manager (chat view of its pane) with a switch to its terminal view; Spin up and Spin down; Open team terminal (the whole herdr workspace in xterm); Copy command (gbi workspace attach) | L | FR-251, FR-227 | — | P28-15 |
 | **P28-13** Findable everywhere: first sign-in, top bar, home card, profile, Settings, phone home and More, ⌘K, Learn lesson 0, docs | S | FR-228 | UM-W4 | P28-12 |
-| **P28-14** Shared mode set up by an admin through the same wizard in Settings → Harnesses | S | FR-225 | UM-D4 | P28-11 |
-| **P28-08** Tests, docs, CHANGELOG, release | M | FR-133, FR-130 | UM-D2 | P28-04, P28-05, P28-07, P28-11, P28-12, P28-13, P28-14 |
+| **P28-08** Tests, docs, CHANGELOG, release | M | FR-133, FR-130 | UM-D2 | P28-04, P28-05, P28-07, P28-11, P28-12, P28-13 |
 
 ### P29 · Sign-in
 
@@ -706,6 +709,7 @@ The longest rev 2 chain ran through the **harness spike (P0-04, Q2)**, the adapt
 - The owner switches to multi-user mode; maria accepts an invitation, sets a password and a passkey, and signs in
 - gbi login gets a token; an agent session's token ends with its session; X-GBI-Persona is ignored
 - Loopback is refused until trusted as a named service account; an unlinked Tailscale login gets the sign-in page
+- A fresh shared-server install prints a one-time link; the admin finishes Server setup in the browser (or with gbi server setup) and invites maria, who sets up her own Assistant
 
 | Task | Size | Requirements | Approach A views | Depends on |
 |---|---|---|---|---|
@@ -719,9 +723,14 @@ The longest rev 2 chain ran through the **harness spike (P0-04, Q2)**, the adapt
 | **P29-09** CLI contexts: gbi context add/use, gbi login per server; every changing command names its server; gbi mcp uses the context | M | FR-226, FR-166 | — | P29-06 |
 | **P29-10** gbi sessions attach: watch and take over your agents' terminals from the CLI | M | FR-227, FR-66 | — | P29-09 |
 | **P29-11** A shared-server install starts in multi-user mode; gbi serve on a workstation stays solo | S | FR-163 | — | P29-08 |
-| **P29-08** Tests, docs, CHANGELOG, release | M | FR-133, FR-130 | UM-S1 | P29-02, P29-04, P29-05, P29-07, P29-09, P29-10 |
+| **P29-12** Server setup: one-time link printed by a shared-server install, the Admin's password and second step set there; every step also a gbi server setup command and MCP operation | L | FR-229, FR-230 | UM-V1 | P29-11 |
+| **P29-13** Required steps (the Admin account, explicit isolation level) block invites; defaults for the rest; Server setup incomplete in the admin console; doctor check server.setup | M | FR-231, FR-234 | UM-V1, UM-V3 | P29-12 |
+| **P29-14** Switching solo to multi-user starts Server setup and creates the Admin; the solo person becomes the first User and keeps their setup as their User space; solo has no Server setup and no Admin | M | FR-233, FR-163 | UM-V1 | P29-12 |
+| **P29-15** Second step always required for the Admin, optional for Users; invite links for people without an account, expiring after 7 days | M | FR-161, FR-169 | — | P29-12 |
+| **P29-17** The reserved Admin account: no Projects, Assistant or credentials; cannot be removed; each Admin sign-in recorded with where it came from | M | FR-241, FR-188, FR-186 | — | P29-12 |
+| **P29-08** Tests, docs, CHANGELOG, release | M | FR-133, FR-130 | UM-S1 | P29-02, P29-04, P29-05, P29-07, P29-09, P29-10, P29-13, P29-14, P29-15, P29-17 |
 
-### P30 · People & access (the admin console)
+### P30 · Users, View as and settings (the admin console)
 
 **Goal:** Take 1: People & access with users, statuses, groups, service accounts and custom roles; each project has an Access tab that answers "can this person do this, and why?"; access is requested and granted from the inbox.
 
@@ -733,14 +742,11 @@ The longest rev 2 chain ran through the **harness spike (P0-04, Q2)**, the adapt
 
 | Task | Size | Requirements | Approach A views | Depends on |
 |---|---|---|---|---|
-| **P30-01** People & access → Users: statuses and filters, invitations by email, bulk actions; gbi users · waits on Q15 | L | FR-169, FR-170 | UM-1a | P29-08 |
-| **P30-02** A person's page: status, sign-in methods, projects and roles with where each came from, sessions and tokens, access history | M | FR-170 | UM-1d | P30-01 |
-| **P30-03** Groups and service accounts | M | FR-171 | UM-1a | P30-01 |
-| **P30-04** Custom access roles: tick permissions, start from a role, gate types, versions, who it affects; risky permissions marked | L | FR-174, FR-175 | UM-1b | P30-03 |
-| **P30-05** Project → Access tab and Check access | M | FR-178, FR-177 | UM-1c | P30-04 |
-| **P30-06** Request access from a link; requests in the access managers' inbox on desktop and phone | M | FR-181 | UM-2d | P30-05 |
-| **P30-07** Nobody signs off their own work; more than one approver per project | S | FR-180 | — | P30-05 |
-| **P30-08** Tests, docs, CHANGELOG, release | M | FR-133, FR-130 | UM-1a | P30-02, P30-06, P30-07 |
+| **P30-01** Admin console → Users: statuses and filters, invitations by email, bulk actions; gbi users · waits on Q15 | L | FR-169, FR-170 | UM-1a | P29-08 |
+| **P30-02** A User's page: status, sign-in methods, setup and credential health (never keys), User space use and limits, sessions and tokens, history; View as opens the rest | M | FR-170 | UM-1d | P30-01 |
+| **P30-08** Private per User: every route checks the request is its own User's (or the Admin's, read-only); Projects, Conversations, queues, gates and history never shown to another User; no access roles, grants or groups | L | FR-239, FR-243, FR-185, FR-179, FR-183 | — | P30-01 |
+| **P30-09** Admin's yellow bar with View as: everything as the chosen User sees it, read-only; each use in that User's own history; shares its component with the dev bar | M | FR-242, FR-186 | — | P30-08, P29-17 |
+| **P30-10** Server settings (Admin) and My settings (each User): defaults a User may override, limits nobody exceeds, each screen says its level; shared Archetypes and standards edited only by the Admin; personal Archetypes | M | FR-245, FR-240 | — | P30-08 |
 
 ### P31 · Harness credentials
 
@@ -753,14 +759,13 @@ The longest rev 2 chain ran through the **harness spike (P0-04, Q2)**, the adapt
 
 | Task | Size | Requirements | Approach A views | Depends on |
 |---|---|---|---|---|
-| **P31-01** Shared or Per user setting (Per user is the default in multi-user mode); Settings → Harnesses shows the credential for each harness and model | M | FR-200, FR-202 | UM-D4 | P28-08 |
+| **P31-01** Credentials always belong to one User (no Shared mode); My settings shows each harness's credential and tests it | M | FR-200, FR-202 | UM-D4 | P28-08 |
 | **P31-02** Harness signed in inside a user's own config folder, guided in a herdr pane | M | FR-201 | UM-D3, UM-D4 | P31-01 |
 | **P31-03** API keys per harness and model, encrypted, never shown again or logged | M | FR-201, NFR-22 | UM-D4 | P31-01 |
-| **P31-04** Work runs on the starter's credentials; automatic dispatch only for projects naming whose credentials pay | M | FR-203 | — | P31-02, P31-03 |
-| **P31-05** Doctor tests each credential and that the configured model starts without a menu | S | FR-202, FR-205, FR-07b | UM-D4 | P31-04 |
 | **P31-06** Tests (harness check in Per user mode), docs, CHANGELOG, release | M | FR-133, NFR-23 | — | P31-05 |
+| **P31-05** Credential vault per User: API keys encrypted, never shown again; signed-in harnesses recorded; set once in Personal setup, managed in My settings, used by every Workspace; work runs on the Project's User's credentials | M | FR-244, FR-203, FR-200, FR-202 | — | P31-02 |
 
-### P32 · Sign-off routes and access review
+### P32 · Sign-off records
 
 **Goal:** Gates are signed off by the groups that must sign them, in order or together; sign-offs are tied to versions; an access review finds risky access and exports it.
 
@@ -771,12 +776,8 @@ The longest rev 2 chain ran through the **harness spike (P0-04, Q2)**, the adapt
 
 | Task | Size | Requirements | Approach A views | Depends on |
 |---|---|---|---|---|
-| **P32-01** Sign-off routes per gate type: groups or roles, in order or together, how many from each | L | FR-182, FR-115 | UM-3c | P30-08 |
-| **P32-02** Sign-offs tied to versions; changes withdraw them; delegation for a period | M | FR-183, FR-184 | UM-3c | P32-01 |
-| **P32-03** Access review: findings, decisions with reasons, CSV export | M | FR-187 | UM-3d | P30-08 |
-| **P32-04** Temporary elevation with a reason, approved and ended by itself (later phase) | M | FR-189 | — | P32-03 |
-| **P32-05** Project-defined roles in docs/gbi.toml under a ceiling: not planned (Take 2); revisit only if asked | S | FR-176 | UM-2c | — |
-| **P32-06** Tests, docs, CHANGELOG, release | M | FR-133, FR-130 | — | P32-02, P32-03 |
+| **P32-02** Sign-offs tied to versions; changing what was signed withdraws the sign-off | M | FR-183 | UM-3c | — |
+| **P32-06** Tests, docs, CHANGELOG, release | M | FR-133, FR-130 | — | P32-02 |
 
 ### P33 · Single sign-on (OIDC)
 
@@ -790,33 +791,39 @@ The longest rev 2 chain ran through the **harness spike (P0-04, Q2)**, the adapt
 | Task | Size | Requirements | Approach A views | Depends on |
 |---|---|---|---|---|
 | **P33-01** OIDC settings: issuer, client, secret, connection test, redirect URL · waits on Q14 | M | FR-162 | UM-S2 | P29-08 |
-| **P33-02** Sign in with SSO; match by verified email; groups from a claim; local accounts off with break-glass · waits on Q14 | L | FR-162, FR-171 | UM-S1 | P33-01 |
+| **P33-02** Sign in with SSO; match by verified email; local accounts off with break-glass for the Admin · waits on Q14 | L | FR-162 | UM-S1 | P33-01 |
 | **P33-03** Tests, docs, CHANGELOG, release | S | FR-133, FR-130 | — | P33-02 |
 
-### P34 · Per-user workspaces on a Linux server
+### P34 · User spaces and isolation levels
 
-**Goal:** On a multi-user Linux server every user works in their own isolated workspace: images pulled with go-containerregistry and run by gVisor with no daemon; their Assistant, agent work, worktrees, credentials and herdr inside; code leaves only through review.
+**Goal:** Every User has one User space at every isolation level, with a Workspace per Project inside it; the Admin chooses None, Container (runc) or Strong (gVisor, no KVM needed) in Server setup and can change it later; images pulled with go-containerregistry, no daemon, never root; code leaves only through the Forge.
 
 **◆ Gate: Two users, two workspaces.** Passes when:
 - On a stock Linux server, david and maria each get a workspace; from inside maria's, nothing of david's (files, processes, credentials) or the server's data can be seen
 - An agent task runs in its starter's workspace, is watched and taken over from the UI, and its change leaves only through Courier and review
 - A workspace starts in under 3 s, and a real task (npm ci, tests, git) runs within 10% of the host or with a reasoned exception (NFR-25)
-- The doctor explains what a host is missing for the runtime; solo mode, macOS and Windows behave as before
+- The doctor explains what a host is missing for the runtime; macOS and Windows stay None and solo mode on Linux defaults to None
+- Switching the level from None to Strong moves each User space at its next start with its files and sign-ins; at None the warning shows in Settings, the admin console and the doctor
 
 | Task | Size | Requirements | Approach A views | Depends on |
 |---|---|---|---|---|
-| **P34-01** Spike: gVisor runs a workspace image built from go-containerregistry, rootless or least privilege; herdr and harnesses work inside; measure start and task cost against runc and the host · waits on Q18, Q20 | M | FR-208, FR-209, NFR-25 | — | P28-08 |
-| **P34-02** Decide ADR-017 from the spike (accept, or fall back to runc by default or containerd) · waits on Q18, Q19, Q20 | S | FR-208 | — | P34-01 |
-| **P34-03** Runtime interface (create, start, run, attach, stop, remove, use) with gVisor and runc implementations | L | FR-208 | — | P34-02 |
+| **P34-01** Spike on a plain cloud VM without KVM: gVisor runs a workspace image from go-containerregistry, rootless under the server account; herdr and harnesses inside; start time and a real task measured (KVM mode later, where a KVM machine is to hand) · waits on Q18, Q20 | M | FR-208, FR-209, NFR-25 | — | P28-08 |
+| **P34-02** Decide ADR-017 from the spike (accept, or fall back to Container as the recommended level, or containerd) · waits on Q18, Q19, Q20 | S | FR-208 | — | P34-01 |
+| **P34-03** Runtime interface (create, start, run, attach, stop, remove, use) with None, runc and gVisor implementations | L | FR-208 | — | P34-02 |
 | **P34-04** Images: pull by digest with go-containerregistry, unpack per user, persistent home; default workspace image (git, toolchains, herdr, harnesses); project images from a registry · waits on Q19 | L | FR-209 | — | P34-03 |
-| **P34-05** Limits (CPU, memory, disk, processes) per everyone, group or user; use shown in Settings, profile and the dev bar | M | FR-210 | — | P34-03 |
+| **P34-05** Limits (CPU, memory, disk, processes) as a server default with per-User overrides; use shown in Settings, profile and the dev bar | M | FR-210 | — | P34-03 |
 | **P34-06** Network allow-list per workspace; go-build-it's API reachable only through the user's token | M | FR-211 | — | P34-03 |
-| **P34-07** herdr inside each workspace; terminal view, output and blocked detection across the boundary; watch by project access, control only your own | L | FR-214, FR-66, FR-68 | — | P34-03 |
+| **P34-07** herdr inside each User space; terminal view, output and blocked detection across the boundary; people watch only their own agents, the Admin through View as | L | FR-214, FR-66, FR-68 | — | P34-03 |
 | **P34-08** Worktrees and clones inside workspaces; code leaves only as commits through Courier and review; agent work runs in its starter's workspace | L | FR-207, FR-212, FR-213 | — | P34-07 |
-| **P34-09** Lifecycle: create, start, stop when idle, keep, reset or remove by an admin, all recorded; image updates staged and reversible | M | FR-215, FR-218 | — | P34-04, P34-08 |
+| **P34-09** User space lifecycle: create, start, stop when nothing runs, keep, reset or remove by the Admin, all recorded where the User sees it; image updates staged | M | FR-215, FR-218 | — | P34-04, P34-08 |
 | **P34-10** Workspace shell from the UI (desktop and phone) and gbi workspace shell; image, limits, use and network on the profile | M | FR-217 | — | P34-07 |
-| **P34-11** Doctor: user namespaces, subordinate IDs, cgroups v2 delegation, KVM; solo mode, macOS and Windows unchanged; NFR-20 in multi-user mode | M | FR-216, NFR-20 | — | P34-03 |
-| **P34-12** Tests (isolation checks between two users, harness check inside a workspace), docs, CHANGELOG, release | M | FR-133, NFR-23, NFR-25 | — | P34-09, P34-10, P34-11 |
+| **P34-11** Doctor: which levels the host supports (subordinate IDs for the server account, cgroups v2 delegation, runsc, KVM for gVisor's KVM mode), each gap explained | M | FR-216, NFR-20 | — | P34-03 |
+| **P34-13** Isolation level setting (None, Container, Strong), per server only, with the None warning everywhere it applies; the None runtime behind the same interface | M | FR-235, FR-208, FR-207 | UM-V2 | P34-03 |
+| **P34-14** Host preparation in Server setup: sudo commands shown and checked, never root; only levels whose checks pass are offered; rootless under the server account, one container per User space | M | FR-232, FR-238, FR-216 | UM-V2 | P34-13, P29-13 |
+| **P34-15** Change the level later: each User space moves at its next start, keeping files and sign-ins; restart to apply in the admin console; recorded | M | FR-236 | UM-V3 | P34-13, P34-09 |
+| **P34-16** Solo mode on Linux may opt in to Container or Strong; macOS and Windows stay None | S | FR-237, FR-216 | — | P34-13 |
+| **P34-17** A User space holds a Workspace per Project (clone and herdr workspace); harness sign-ins once for all of them; members may read their User's other Projects and are told to change only their own | M | FR-246, FR-207, FR-213, FR-212 | — | P34-13 |
+| **P34-12** Tests (isolation checks between two users, harness check inside a workspace), docs, CHANGELOG, release | M | FR-133, NFR-23, NFR-25 | — | P34-09, P34-10, P34-11, P34-14, P34-15, P34-16, P34-17 |
 
 ## 5. Open questions schedule
 
