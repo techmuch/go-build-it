@@ -813,20 +813,15 @@ allow = [<span class="s">"view"</span>, <span class="s">"comment"</span>, <span 
 
 <!-- ================= V: SERVER SETUP ================= -->
 <div class="take t1" id="server-setup"><span class="tag" style="background:#7c3aed">V · rev 16</span><h2>Server setup: an admin gets the server running, once</h2>
-<p>Installing on a shared server ends with a one-time link. The person setting it up opens it, secures the reserved <b>Admin</b> account (FR-241) and works through the steps, in the browser or with <span class="mono">gbi server setup</span> (FR-229–FR-234). Only two steps block inviting people: the Admin account, and an explicit choice of <b>isolation level</b>: None, Container or Strong (FR-235). go-build-it never runs as root: preparing the host is a set of sudo commands it shows and then checks (FR-232). This is separate from each person's <b>Personal setup</b> (section W). Solo mode on a workstation has no Server setup and no Admin. <i>Rev 16 (ADR-018): every User's credentials are their own, so there is no "who pays" step; the wall goes around each User's <b>User space</b>, with a <b>Workspace</b> per Project inside it.</i></p></div>
+<p>Installing on a shared server ends with a one-time link. The person setting it up opens it and gets <b>one page</b>: two numbered decisions, then the defaults in use, then <b>Invite people</b> (FR-229–FR-234). The two decisions are the only steps that block inviting people: secure the reserved <b>Admin</b> account (FR-241), then make an explicit choice of <b>isolation level</b>: None, Container or Strong (FR-235). The second stays locked until the first is done. Everything else already has a default, listed in a table with an inline <b>Change</b>. go-build-it never runs as root: preparing the host is a set of sudo commands it shows, each with why it is needed, and then checks (FR-232). This is separate from each person's <b>Personal setup</b> (section W). Solo mode on a workstation has no Server setup and no Admin. <i>Rev 16 (ADR-018): every User's credentials are their own, so there is no "who pays" step; the wall goes around each User's <b>User space</b>, with a <b>Workspace</b> per Project inside it.</i> <i>Chosen 2026-11-30 from three variants built in the real app (a stepper with the steps down the side, one page with the two decisions, and a matrix of levels × host checks with a CLI console); the prototype is kept on the <span class="mono">prototype/server-setup</span> branch.</i></p></div>
 
 <section class="view" id="um-V1">
-  <header><span class="num">V1</span><h2>The one-time link and the Admin account</h2><span class="req">FR-229</span><span class="req">FR-230</span><span class="req">FR-231</span></header>
-  <p class="look"><b>Look for:</b> the install ends with a link, not a list of things to configure. The link works once and expires; a lost one is replaced from the server. The steps down the side say which two are required before anyone can be invited; the rest already have defaults.</p>
-  <div class="scroll"><div class="frame"><div class="chrome"><i></i><i></i><i></i><span class="url">gbi.acme.internal/server-setup</span></div>
-  <div class="app"><aside class="side"><div class="brand"><b>gb</b>go-build-it</div><div class="sep">Server setup</div><a class="on">1 · Admin account <span class="badge">required</span></a><a>2 · Isolation level <span class="badge">required</span></a><a>3 · Remote access</a><a>4 · Sign-in rules</a><a>5 · Archetypes &amp; standards</a><a>6 · Limits</a><div class="foot">v2026.12 · gbi.acme.internal</div></aside>
-    <div class="main">
-      <div class="topbar"><h1>Set up this server</h1><span class="grow"></span><span class="small muted">Link used · expires in 23 h</span></div>
-      <div class="content">
-        <div class="row">
-          <div class="card" style="width:380px;padding:0;overflow:hidden">
-            <div class="row c small" style="padding:8px 12px;background:#0f1720;color:#9fb0bf">On the server, after installing</div>
-            <div class="code" style="border-radius:0;min-height:230px;white-space:pre-wrap;word-break:break-all"><span class="c">$</span> curl -fsSL https://…/install.sh | sh -s -- --server
+  <header><span class="num">V1</span><h2>The one-time link opens one page: two decisions, then the defaults</h2><span class="req">FR-229</span><span class="req">FR-230</span><span class="req">FR-231</span></header>
+  <p class="look"><b>Look for:</b> the install ends with a link, not a list of things to configure. The link works once and expires; a lost one is replaced from the server. The page says what is required in one glance: two numbered cards, the second locked until the first is done. The rest is a short table of defaults already in use. Invite people is at the bottom and waits for both decisions.</p>
+  <div style="display:flex;flex-direction:column;gap:14px">
+  <div class="card" style="width:560px;max-width:100%;padding:0;overflow:hidden">
+    <div class="row c small" style="padding:8px 12px;background:#0f1720;color:#9fb0bf">On the server, after installing</div>
+    <div class="code" style="border-radius:0;white-space:pre-wrap;word-break:break-all"><span class="c">$</span> curl -fsSL https://…/install.sh | sh -s -- --server
 <span class="c">…</span>
 <span class="s">✓ go-build-it 2026.12.1 is running as the server account gbi</span>
 <span class="s">✓ multi-user mode</span>
@@ -836,59 +831,76 @@ Finish setting up in your browser:
 
 <span class="c">The link works once and expires in 24 hours.
 Lost it? Run: gbi server setup link</span></div>
-          </div>
-          <div class="card grow"><h3>1 · Secure the Admin account</h3>
-            <div class="small muted" style="margin:-4px 0 12px">The reserved <b>admin</b> account runs the server: Users, Server settings, Archetypes and standards. It has no projects of its own; sign in as yourself to build.</div>
-            <div class="field"><label>Account</label><span class="inp">admin <span class="muted">(reserved)</span></span></div>
-            <div class="field" style="margin-top:8px"><label>Recovery email</label><span class="inp">it-ops@acme.com</span></div>
-            <div class="field" style="margin-top:8px"><label>Password</label><span class="inp">••••••••••••••</span></div>
-            <div class="field" style="margin-top:8px"><label>Second step (always required for the Admin)</label><div class="row c" style="gap:8px"><span class="opt on"><span class="radio on"></span>Passkey</span><span class="opt"><span class="radio"></span>Authenticator app</span></div></div>
-            <div class="row c" style="margin-top:14px"><span class="small muted">Or from the CLI: <span class="mono">gbi server setup admin</span></span><span class="grow"></span><span class="btn p">Save and continue</span></div></div>
-        </div>
-      </div>
-    </div>
+  </div>
+  <div class="scroll"><div class="frame"><div class="chrome"><i></i><i></i><i></i><span class="url">gbi.acme.internal/server-setup</span></div>
+  <div class="app" style="grid-template-columns:1fr">
+    <div class="main"><div class="content" style="max-width:720px;margin:0 auto;width:100%;padding-top:24px">
+      <div><div class="small muted">gbi.acme.internal · go-build-it 2026.12.1 · link used, expires in 23 h</div><h1 style="margin:4px 0;font-size:22px">Two decisions, then invite your team</h1><div class="muted">Everything else already has a sensible default you can change now or later.</div></div>
+      <div class="card" style="border-left:4px solid var(--amb)">
+        <div class="row c" style="margin-bottom:10px"><span style="font-size:22px;font-weight:700;color:var(--amb)">1</span><b style="font-size:16px">Secure the Admin account</b><span class="chip amb">required</span></div>
+        <div class="small muted" style="margin:-4px 0 12px">The reserved <b>admin</b> account runs the server: Users, Server settings, Archetypes and standards. It has no projects of its own; sign in as yourself to build.</div>
+        <div class="field"><label>Account</label><span class="inp">admin <span class="muted">(reserved)</span></span></div>
+        <div class="field" style="margin-top:8px"><label>Recovery email</label><span class="inp">it-ops@acme.com</span></div>
+        <div class="field" style="margin-top:8px"><label>Password</label><span class="inp">••••••••••••••</span></div>
+        <div class="field" style="margin-top:8px"><label>Second step (always required for the Admin)</label><div class="row c" style="gap:8px"><span class="opt on"><span class="radio on"></span>Passkey</span><span class="opt"><span class="radio"></span>Authenticator app</span></div></div>
+        <div class="row c" style="margin-top:14px"><span class="btn p">Save and continue</span><span class="small muted">Or from the CLI: <span class="mono">gbi server setup admin</span></span></div></div>
+      <div class="card" style="border-left:4px solid var(--amb);opacity:.45">
+        <div class="row c"><span style="font-size:22px;font-weight:700;color:var(--amb)">2</span><b style="font-size:16px">How walled off are people's User spaces?</b><span class="chip amb">required</span><span class="grow"></span><span class="small muted">after the Admin account</span></div></div>
+      <div class="card"><h3>Defaults in use <span class="small" style="text-transform:none;letter-spacing:0">0 of 4 looked at</span></h3>
+        <div class="row c small" style="border-top:1px solid var(--line);padding:8px 0"><span style="width:170px">Remote access</span><span class="grow">This network only</span><span class="btn sm">Change</span></div>
+        <div class="row c small" style="border-top:1px solid var(--line);padding:8px 0"><span style="width:170px">Sign-in rules</span><span class="grow">Second step for the Admin only</span><span class="btn sm">Change</span></div>
+        <div class="row c small" style="border-top:1px solid var(--line);padding:8px 0"><span style="width:170px">Archetypes &amp; standards</span><span class="grow">Starter set</span><span class="btn sm">Change</span></div>
+        <div class="row c small" style="border-top:1px solid var(--line);padding:8px 0"><span style="width:170px">Limits</span><span class="grow">2 CPU · 4 GB · 20 GB per User space · 3 warm Teams · spin down after 30 min</span><span class="btn sm">Change</span></div></div>
+      <div class="card"><h3>3 · Invite people</h3><div class="small muted">Invite people once the Admin account and the isolation level are done.</div></div>
+    </div></div>
   </div></div></div>
+  </div>
 </section>
 
 <section class="view" id="um-V2">
-  <header><span class="num">V2</span><h2>Isolation level: the strongest the host supports, or None on purpose</h2><span class="req">FR-235</span><span class="req">FR-232</span><span class="req">FR-238</span></header>
-  <p class="look"><b>Look for:</b> each level shows whether this host is ready for it. Strong is recommended but needs the host prepared, so the commands are right there, explained, to run with sudo; <b>Check again</b> runs the doctor. go-build-it doesn't ask for root. None is always available, but choosing it means typing the server's name to acknowledge what it means.</p>
-  <div class="scroll"><div class="frame"><div class="chrome"><i></i><i></i><i></i><span class="url">gbi.acme.internal/server-setup/isolation</span></div>
-  <div class="app"><aside class="side"><div class="brand"><b>gb</b>go-build-it</div><div class="sep">Server setup</div><a>1 · Admin account ✓</a><a class="on">2 · Isolation level <span class="badge">required</span></a><a>3 · Remote access</a><a>4 · Sign-in rules</a><a>5 · Archetypes &amp; standards</a><a>6 · Limits</a><div class="foot">v2026.12 · gbi.acme.internal</div></aside>
-    <div class="main">
-      <div class="topbar"><h1>How should people's User spaces be walled off?</h1><span class="grow"></span><span class="me"><span class="av h1">DF</span>david</span></div>
-      <div class="content">
-        <div class="small muted" style="margin:-4px 0 10px">Everyone gets their own <b>User space</b>: their Assistant, their harness sign-ins and a Workspace for each of their projects. The level decides how strongly User spaces are kept apart from each other and from this server; nothing inside one is walled off. You can change it later.</div>
-        <div class="row wrap">
-          <div class="opt on grow" style="align-items:flex-start"><span class="radio on"></span><div><b>Strong</b> <span class="chip blue">recommended</span><div class="small muted">Each User space runs under gVisor, its own kernel in user space. Best when agents build code nobody has read. Works on ordinary cloud VMs.</div><div class="small" style="margin-top:4px"><span class="chip amb">host needs 3 steps</span></div></div></div>
-          <div class="opt grow" style="align-items:flex-start"><span class="radio"></span><div><b>Container</b><div class="small muted">Rootless containers. Faster for builds; shares the host's kernel.</div><div class="small" style="margin-top:4px"><span class="chip amb">host needs steps 1–2</span></div></div></div>
-          <div class="opt grow" style="align-items:flex-start"><span class="radio"></span><div><b>None</b><div class="small muted">Agents run on the server as the gbi account, as on a workstation. For a small team that trusts itself and its code.</div><div class="small" style="margin-top:4px"><span class="chip grn">ready</span></div></div></div>
+  <header><span class="num">V2</span><h2>Decision 2, the isolation level: the strongest the host supports, or None on purpose</h2><span class="req">FR-235</span><span class="req">FR-232</span><span class="req">FR-238</span></header>
+  <p class="look"><b>Look for:</b> the Admin card has folded to a green tick and the isolation card is open on the same page. Each level says whether this host is ready for it. Strong is recommended but needs the host prepared, so the commands are right there, each with <b>why</b> go-build-it needs it, to run with sudo; <b>Check again</b> runs the doctor. go-build-it doesn't ask for root. None is always available, but choosing it means typing the server's name to acknowledge what it means.</p>
+  <div class="scroll"><div class="frame"><div class="chrome"><i></i><i></i><i></i><span class="url">gbi.acme.internal/server-setup</span></div>
+  <div class="app" style="grid-template-columns:1fr">
+    <div class="main"><div class="content" style="max-width:820px;margin:0 auto;width:100%;padding-top:24px">
+      <div class="card" style="border-left:4px solid var(--grn)"><div class="row c"><span style="font-size:22px;font-weight:700;color:var(--grn)">✓</span><b style="font-size:16px">Secure the Admin account</b><span class="chip grn">done</span><span class="small muted">admin · it-ops@acme.com · passkey</span></div></div>
+      <div class="card" style="border-left:4px solid var(--amb)">
+        <div class="row c" style="margin-bottom:8px"><span style="font-size:22px;font-weight:700;color:var(--amb)">2</span><b style="font-size:16px">How walled off are people's User spaces?</b><span class="chip amb">required</span></div>
+        <div class="small muted" style="margin:0 0 10px">Everyone gets their own <b>User space</b>: their Assistant, their harness sign-ins and a Workspace for each of their projects. The level decides how strongly User spaces are kept apart from each other and from this server; nothing inside one is walled off. You can change it later.</div>
+        <div class="row">
+          <div class="opt on grow" style="align-items:flex-start;flex-direction:column;gap:4px"><div class="row c" style="width:100%"><b>Strong</b><span class="grow"></span><span class="chip amb">host needs 4 steps</span></div><div class="small muted">Each User space runs under gVisor, its own kernel in user space. Best when agents build code nobody has read. Works on ordinary cloud VMs.</div><span class="chip blue">recommended</span></div>
+          <div class="opt grow" style="align-items:flex-start;flex-direction:column;gap:4px"><div class="row c" style="width:100%"><b>Container</b><span class="grow"></span><span class="chip amb">host needs 3 steps</span></div><div class="small muted">Rootless containers. Faster for builds; shares the host's kernel.</div></div>
+          <div class="opt grow" style="align-items:flex-start;flex-direction:column;gap:4px"><div class="row c" style="width:100%"><b>None</b><span class="grow"></span><span class="chip grn">ready</span></div><div class="small muted">Agents run on the server as the gbi account, as on a workstation. For a small team that trusts itself and its code.</div></div>
         </div>
-        <div class="row" style="margin-top:12px">
-          <div class="card grow" style="padding:0;overflow:hidden">
-            <div class="row c small" style="padding:8px 12px;background:#0f1720;color:#9fb0bf">Run these on the server as an admin with sudo · <span class="grow"></span><span class="chip" style="background:#22303c;color:#cdd8e1">Copy all</span></div>
-            <div class="code" style="border-radius:0;white-space:pre-wrap;word-break:break-all"><span class="c"># 1. Give the server account (gbi) its own range of user IDs for workspaces</span>
+        <div class="small muted" style="margin:12px 0 4px">go-build-it runs as the ordinary account <span class="mono">gbi</span> and never as root. Walling User spaces off uses Linux features that only root can hand to an account, once. Run these on the server as an admin with sudo; after that, <span class="mono">gbi</span> starts every User space by itself.</div>
+        <div class="card" style="padding:0;overflow:hidden">
+          <div class="row c small" style="padding:8px 12px;background:#0f1720;color:#9fb0bf">Run these on the server with sudo<span class="grow"></span><span class="chip" style="background:#22303c;color:#cdd8e1">Copy all</span></div>
+          <div class="code" style="border-radius:0;white-space:pre-wrap;word-break:break-all"><span class="c"># 1. Let gbi create user namespaces (Ubuntu 24.04 and later restrict them with AppArmor)
+#    Why: a container's walls are built from user namespaces.</span>
+sudo cp /opt/gbi/share/apparmor/gbi-runtime /etc/apparmor.d/
+sudo apparmor_parser -r /etc/apparmor.d/gbi-runtime    <span class="c"># covers gbi's container runtime only</span>
+<span class="c"># 2. Give the server account (gbi) its own range of user IDs
+#    Why: users inside a User space map to unused IDs on the host, so "root" in there is
+#    nobody out here, and builds that change file owners (apt, most images) work.</span>
 sudo usermod --add-subuids 200000-265535 --add-subgids 200000-265535 gbi
-<span class="c"># 2. Let it set CPU and memory limits on its workspaces</span>
-sudo mkdir -p /etc/systemd/system/user@.service.d
-printf '[Service]\nDelegate=cpu io memory pids\n' | sudo tee /etc/systemd/system/user@.service.d/delegate.conf
-sudo systemctl daemon-reload
-<span class="c"># 3. Install gVisor (runsc) from gVisor's package repository</span>
+<span class="c"># 3. Let gbi set CPU, memory, disk and process limits on User spaces
+#    Why: the limits in Settings are enforced, so one person's runaway build can't starve the server.</span>
+sudo mkdir -p /etc/systemd/system/gbi.service.d
+printf '[Service]\nDelegate=cpu io memory pids\n' | sudo tee /etc/systemd/system/gbi.service.d/delegate.conf
+sudo systemctl daemon-reload &amp;&amp; sudo systemctl restart gbi
+<span class="c"># 4. Strong only: install gVisor (runsc)
+#    Why: each User space gets its own kernel in user space, so agent code never talks to the host kernel.</span>
 sudo apt-get install -y runsc</div>
-          </div>
-          <div class="card" style="width:300px"><h3>Host check</h3>
-            <div class="chk small" style="display:flex;flex-direction:column;gap:6px">
-              <span><span class="chip red">missing</span> subordinate IDs for gbi</span>
-              <span><span class="chip red">missing</span> cgroups v2 delegation</span>
-              <span><span class="chip red">missing</span> runsc</span>
-              <span><span class="chip grn">ok</span> user namespaces</span>
-              <span><span class="chip">no KVM</span> fine: gVisor doesn't need it</span></div>
-            <div class="row c" style="margin-top:12px"><span class="btn">Check again</span><span class="grow"></span><span class="btn p" style="opacity:.45">Use Strong</span></div></div>
         </div>
-        <div class="note red small" style="margin-top:12px"><b>Choosing None?</b> Everyone's agents will be able to read each other's work and harness sign-ins, and this server's data. Type <span class="mono">gbi.acme.internal</span> to confirm. This warning stays in Settings, People &amp; access and the doctor for as long as None is set.</div>
+        <div class="row c wrap small" style="margin-top:10px;gap:6px"><span class="chip grn">ok · user namespaces enabled</span><span class="chip red">missing · AppArmor allows gbi</span><span class="chip red">missing · subordinate IDs for gbi</span><span class="chip red">missing · cgroups v2 delegation</span><span class="chip red">missing · runsc</span><span class="chip">no KVM · fine: gVisor doesn't need it</span><span class="btn sm">Check again</span><span class="grow"></span><span class="btn p" style="opacity:.45">Use Strong</span></div>
+        <div class="note red small" style="margin-top:12px"><b>Choosing None?</b> Everyone's agents will be able to read each other's work and harness sign-ins, and this server's data. Type <span class="mono">gbi.acme.internal</span> to confirm. This warning stays in Settings, People and the doctor for as long as None is set.</div>
       </div>
-    </div>
+      <div class="card"><h3>Defaults in use <span class="small" style="text-transform:none;letter-spacing:0">1 of 4 looked at</span></h3>
+        <div class="row c small" style="padding:4px 0"><span style="width:170px">✓ Remote access</span><span class="grow">Tailscale</span><span class="btn sm">Change</span></div>
+        <div class="small muted">Sign-in rules, Archetypes &amp; standards and Limits keep their defaults.</div></div>
+    </div></div>
   </div></div></div>
+  <p class="look small"><b>Open (Q21–Q23):</b> step 1 is shown as it would look if gbi ships its own AppArmor profile; step 3 assumes the installer set gbi up as a system service, where it could add the delegation itself and drop the step; step 4 may become a checked download into gbi's own folder, with no sudo.</p>
 </section>
 
 <section class="view" id="um-V3">
