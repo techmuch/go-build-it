@@ -123,7 +123,7 @@ table.t tr.sel td { background:var(--acc-s); }
 
 <div class="rv-bar"><span class="rv-title">go-build-it · User management <small>Take 1 chosen · dev mode and the Assistant · static mockups · Nov 20, 2026</small></span>
   <a href="index.html">← All mockups</a><span class="rv-spacer"></span>
-  <a href="#shared">Shared: sign-in</a><a href="#take1">Take 1 · Admin console ✓</a><a href="#dev">D · Dev mode &amp; the Assistant</a><a href="#wizard">W · Personal setup</a><a href="#server-setup">V · Server setup</a><a href="#first-tab">P · Project first tab</a><a href="#users">U · Admin console → Users</a><a href="#take2">Take 2 · Project-first</a><a href="#take3">Take 3 · Stakeholders &amp; sign-off</a><a href="#compare">Compare</a><a href="#questions">Questions</a>
+  <a href="#shared">Shared: sign-in</a><a href="#take1">Take 1 · Admin console ✓</a><a href="#dev">D · Dev mode &amp; the Assistant</a><a href="#wizard">W · Personal setup</a><a href="#server-setup">V · Server setup</a><a href="#first-tab">P · Project first tab</a><a href="#users">U · Admin console → Users</a><a href="#catalog">C · Projects catalog</a><a href="#take2">Take 2 · Project-first</a><a href="#take3">Take 3 · Stakeholders &amp; sign-off</a><a href="#compare">Compare</a><a href="#questions">Questions</a>
 </div>
 
 <div class="rv-intro">
@@ -1024,7 +1024,7 @@ sudo apt-get install -y runsc</div>
 
 <!-- ================= U: ADMIN CONSOLE, USERS ================= -->
 <div class="take t1" id="users"><span class="tag" style="background:#7c3aed">U · rev 16</span><h2>Admin console → Users: a live board</h2>
-<p>With everything private to one User (ADR-018), the Admin has no Projects; on this screen they invite people, see who is stuck, act on it and <b>View as</b>. The screen is a <b>board</b>: server totals on top, then a tile per User with their Assistant, credential health, Teams up and User space use against its limits. A tile with something for the Admin is outlined and says why. A tile opens the User's page as a drawer. Chosen 2026-12-01 from three variants built in the real app (a directory table, a "Needs you" split pane and this board; the prototype is kept on <span class="mono">prototype/admin-users</span>). FR-169, FR-170, FR-224, FR-241–FR-243.</p>
+<p>With everything private to one User (ADR-018), the Admin has no Projects; on this screen they invite people, see who is stuck, act on it and <b>View as</b>. The screen is a <b>board</b>: server totals on top, then a tile per User with their Assistant, credential health, Teams up and User space use against its limits. A tile with something for the Admin is outlined and says why. A tile opens the User's page as a drawer. Chosen 2026-12-01 from three variants built in the real app (a directory table, a "Needs you" split pane and this board; the prototype is kept on <span class="mono">prototype/admin-users</span>). <b>View as</b> (U2) takes over everything below the yellow bar, read-only. FR-169, FR-170, FR-224, FR-241–FR-243.</p>
 </div>
 
 <section class="view" id="um-U1">
@@ -1074,6 +1074,84 @@ sudo apt-get install -y runsc</div>
       <div class="card"><h3>User space <span class="btn sm">Override limits…</span></h3><div class="small mono">CPU 1.9/2 · Memory 3.8/4 GB · Disk 19.1/20 GB</div></div>
       <div class="card"><h3>Sessions and tokens</h3><div class="small" style="display:flex;flex-direction:column;gap:6px"><div class="row c">web · Firefox · 5 h<span class="grow"></span><span class="btn sm d">End</span></div><div class="row c">mcp · kim-desktop · 2 d<span class="grow"></span><span class="btn sm d">End</span></div></div></div>
       <div class="card"><h3>History <span class="small" style="text-transform:none;letter-spacing:0">Kim sees this too</span></h3><div class="small">09:30 · User space disk at 95% of its limit<br>09:01 · Third Team spun up; warm limit reached</div></div>
+    </div>
+  </div></div></div>
+</section>
+
+<section class="view" id="um-U2">
+  <header><span class="num">U2</span><h2>View as Kim, read-only</h2><span class="req">FR-242</span><span class="req">FR-186</span><span class="req">FR-214</span><span class="req">FR-224</span></header>
+  <p class="look"><b>Look for:</b> the yellow bar becomes <b>Viewing as Kim Tran · read-only</b> with a clock, says Kim will see it in their history, and has <b>Stop viewing</b>. Everything below the bar is Kim's app exactly as Kim sees it. Links, tabs, filters, sort and search work. Buttons that act show a lock, text boxes are striped, and trying one says only Kim can do it. The server refuses every change and all terminal input, whatever the screen lets through. Kim's history gets one line at the start and one at the stop, with how long it lasted and how many screens were seen. No reason is asked and Kim is not told while it happens. Chosen 2026-12-01 from three variants built in the real app (this takeover, Kim's app in a framed window beside an Admin rail, and a look that needs a reason told to the User at once; the prototype is kept on <span class="mono">prototype/view-as</span>).</p>
+  <div class="scroll"><div class="frame"><div class="chrome"><i></i><i></i><i></i><span class="url">gbi.acme.internal/projects/shop-web</span></div>
+  <div style="background:#f5c84c;color:#2b2100;font:12.5px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:8px 16px;display:flex;gap:12px;align-items:center"><b>Signed in as Admin</b><span style="background:#2b2100;color:#f5c84c;padding:2px 10px;border-radius:12px;font-weight:700">Viewing as Kim Tran · read-only · 4:12</span><span style="color:#5a4800">Kim will see this in their history.</span><span class="btn sm">Stop viewing</span><span style="margin-left:auto">View as <span class="inp sel" style="padding:1px 8px;min-height:0;font-size:12px">Kim Tran</span></span></div>
+  <div class="app" style="position:relative">
+    <aside class="side"><div class="brand"><b>gb</b>go-build-it</div><a class="on">Projects</a><a>Questions</a><a>Sessions</a><a>Queue</a><a>Reviews</a><div class="sep">Organization</div><a>Archetypes</a><a>Standards</a><a>History</a><div class="sep">System</div><a>Settings</a><a>Learn</a><a>Docs</a><div class="foot">v2026.12.01.1</div></aside>
+    <div class="main">
+      <div class="topbar"><h1><span class="crumb">Projects / </span>shop-web</h1><span class="btn p" style="opacity:.45">🔒 Spin down</span><span class="search">Search, run a command…  ⌘K</span></div>
+      <div class="content">
+        <div class="row c" style="gap:8px"><span class="chip acc">Chat</span><span class="chip">Overview</span><span class="chip">Artifacts</span><span class="chip">Team</span><span class="chip">Queue</span><span class="chip">History</span></div>
+        <div class="row" style="align-items:stretch">
+          <div class="card grow"><h3>Project Manager</h3>
+            <div class="small" style="display:flex;flex-direction:column;gap:8px"><div><b>Kim</b> · Can we ship the cart fix before Friday?</div><div><b>Project Manager</b> · Yes if review passes today. Waiting on your sign-off for task 41.</div></div>
+            <div class="row c" style="margin-top:10px"><span class="inp grow" style="color:var(--m);background:repeating-linear-gradient(135deg,transparent 0 8px,rgba(245,200,76,.18) 8px 16px)">Message the Project Manager…</span><span class="btn p" style="opacity:.45">🔒 Send</span></div></div>
+          <div class="card" style="width:260px"><h3>Needs Kim</h3><div class="small">Sign off task 41 · cart total rounding</div><div class="row" style="gap:6px;margin-top:8px"><span class="btn sm" style="opacity:.45">🔒 Approve</span><span class="btn sm" style="opacity:.45">🔒 Request changes</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div style="position:absolute;top:60px;right:300px;background:#2b2100;color:#f5c84c;border-radius:8px;padding:8px 14px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.25)">🔒 Read-only: only Kim can do “Approve”.</div>
+  </div></div></div>
+  <p class="look"><b>In Kim's history:</b> <span class="mono small">10:42 · The Admin started viewing as you (read-only)</span> · <span class="mono small">10:46 · The Admin stopped viewing as you after 4:12 · 6 screens</span></p>
+</section>
+
+<!-- ================= C: PROJECTS CATALOG ================= -->
+<div class="take t1" id="catalog"><span class="tag" style="background:#7c3aed">C · rev 16</span><h2>Projects: your Teams first, as conversations</h2>
+<p>Every Project has a Team that spins up and down, a Project Manager you chat with, and a User space with room for only so many harnesses. So the landing page leads with what is running and who is talking to you: the <b>room</b> as one slot per harness, then the <b>Project Managers</b> as conversation threads you answer in place. Quiet Projects are a short list beside them, and the release, website and repository details move to each Project's Overview tab. Chosen 2026-12-01 from three variants built in the real app (cards with a Team strip, a grouped list with a preview pane, and these conversations; the prototype is kept on <span class="mono">prototype/catalog</span>). FR-40–FR-42, FR-94, FR-204, FR-247–FR-251.</p>
+</div>
+
+<section class="view" id="um-C1">
+  <header><span class="num">C1</span><h2>The catalog, with one thread open</h2><span class="req">FR-40</span><span class="req">FR-42</span><span class="req">FR-247</span><span class="req">FR-250</span></header>
+  <p class="look"><b>Look for:</b> the room is the first thing on the page: the Assistant's slot is always there, every other slot says which Project and member holds it, and members waiting for room are listed in the order they asked, so it is clear what to spin down. A thread appears when a Team is up, its Project Manager has written, or it is asking you; asking comes first. Each thread has the Team's state, the last message, a dot per member and what the working ones are doing. Opening a thread gives the conversation and a reply box in place; replying to a Project Manager that is down spins it up. Health lists only what needs fixing; Quiet holds everything else, each with Spin up.</p>
+  <div class="scroll"><div class="frame"><div class="chrome"><i></i><i></i><i></i><span class="url">gbi.acme.internal/</span></div>
+  <div class="app"><aside class="side"><div class="brand"><b>gb</b>go-build-it</div><a class="on">Projects <span class="badge n">2</span></a><a>Questions <span class="badge">1</span></a><a>Sessions <span class="badge n">5</span></a><a>Queue</a><a>Reviews <span class="badge n">1</span></a><div class="sep">Organization</div><a>Archetypes</a><a>Standards</a><a>History</a><div class="sep">System</div><a>My settings</a><a>Learn</a><a>Docs</a><div class="foot">v2026.12.01.1</div></aside>
+    <div class="main">
+      <div class="topbar"><h1>Projects</h1><span class="btn p">+ Import project</span><span class="search">Search, run a command…  ⌘K</span><span class="ast"><span class="dot grn"></span>Assistant · ready</span><span class="me"><span class="av h1">DF</span>david</span></div>
+      <div class="content">
+        <div class="card"><div class="row c small" style="margin-bottom:8px"><b>Your room</b><span class="muted">8 of 8 harnesses in your User space · one is kept for the Assistant</span><span class="chip amb">3 waiting: billing-api Dev, Tester, Reviewer</span></div>
+          <div style="display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px" class="small">
+            <div style="border:1px solid var(--blue);border-left:4px solid var(--blue);border-radius:6px;padding:5px 7px;white-space:nowrap;overflow:hidden">Assistant</div>
+            <div style="border:1px solid var(--grn);border-left:4px solid var(--grn);border-radius:6px;padding:5px 7px;white-space:nowrap;overflow:hidden">shop-web · PM</div>
+            <div style="border:1px solid var(--acc);border-left:4px solid var(--acc);border-radius:6px;padding:5px 7px;white-space:nowrap;overflow:hidden">shop-web · Dev</div>
+            <div style="border:1px solid var(--acc);border-left:4px solid var(--acc);border-radius:6px;padding:5px 7px;white-space:nowrap;overflow:hidden">shop-web · Tester</div>
+            <div style="border:1px solid var(--grn);border-left:4px solid var(--grn);border-radius:6px;padding:5px 7px;white-space:nowrap;overflow:hidden">shop-web · Reviewer</div>
+            <div style="border:1px solid var(--acc);border-left:4px solid var(--acc);border-radius:6px;padding:5px 7px;white-space:nowrap;overflow:hidden">trailmap · Designer</div>
+            <div style="border:1px solid var(--red);border-left:4px solid var(--red);border-radius:6px;padding:5px 7px;white-space:nowrap;overflow:hidden">docs-site · PM</div>
+            <div style="border:1px solid var(--grn);border-left:4px solid var(--grn);border-radius:6px;padding:5px 7px;white-space:nowrap;overflow:hidden">billing-api · PM</div>
+          </div></div>
+        <div class="row" style="align-items:flex-start">
+          <div class="card grow" style="padding:0">
+            <div class="small" style="padding:8px 12px;border-bottom:1px solid var(--line);font-weight:700">Project Managers</div>
+            <div style="border-bottom:1px solid var(--line);background:var(--bg)">
+              <div class="row c" style="padding:10px 12px;gap:10px"><span class="av ai a1" style="box-shadow:0 0 0 3px var(--acc)">do</span><div class="grow"><div class="row c" style="gap:6px"><b>docs-site</b><span class="chip acc">Partly up</span><span class="chip red">asking you</span><span class="grow"></span><span class="small muted">08:51</span></div>
+                <div class="small"><b>The release is ready. Should the new pricing page go live with it, or wait for legal?</b></div><div class="small muted">● ○ ○ PM is asking you something</div></div></div>
+              <div style="padding:0 12px 12px 56px;display:flex;flex-direction:column;gap:6px">
+                <div class="small" style="align-self:flex-start;max-width:80%;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 8px">The release is ready. Should the new pricing page go live with it, or wait for legal?</div>
+                <div class="row c" style="gap:6px"><span class="inp grow muted">Reply to the Project Manager…</span><span class="btn p sm">Send</span><span class="btn sm">■ Spin down</span><span class="btn sm">Open ›</span></div>
+              </div></div>
+            <div class="row c" style="padding:10px 12px;gap:10px;border-bottom:1px solid var(--line)"><span class="av ai a2" style="box-shadow:0 0 0 3px var(--grn)">sh</span><div class="grow"><div class="row c" style="gap:6px"><b>shop-web</b><span class="chip grn">Up</span><span class="chip amb">Review PR #41 · checkout</span><span class="grow"></span><span class="small muted">09:14</span></div>
+              <div class="small"><b>Checkout is in review. PR #41 needs your sign-off before Tester can finish the e2e run.</b></div><div class="small muted">● ● ● ● Dev: P4-02 Checkout with saved cards · Tester: P4-02 e2e for checkout</div></div><span class="badge n">1</span></div>
+            <div class="row c" style="padding:10px 12px;gap:10px;border-bottom:1px solid var(--line)"><span class="av ai a4" style="box-shadow:0 0 0 3px var(--acc)">tr</span><div class="grow"><div class="row c" style="gap:6px"><b>trailmap</b><span class="chip acc">Partly up</span><span class="grow"></span><span class="small muted">Yesterday</span></div>
+              <div class="small">Queued the night-mode map style for Designer. I will check in when the mockup is ready.</div><div class="small muted">○ ● ○ Designer: P2-03 Map style for night mode</div></div></div>
+            <div class="row c" style="padding:10px 12px;gap:10px"><span class="av ai a5" style="box-shadow:0 0 0 3px var(--amb)">bi</span><div class="grow"><div class="row c" style="gap:6px"><b>billing-api</b><span class="chip amb">Waiting for room</span><span class="grow"></span><span class="small muted">10:02</span></div>
+              <div class="small">You spun up the Team. I am up; Dev, Tester and Reviewer wait for room.</div><div class="small muted">● ◐ ◐ ◐ 3 waiting for room</div></div></div>
+          </div>
+          <div style="width:340px;flex:none;display:flex;flex-direction:column;gap:12px">
+            <div class="card" style="border-color:var(--red)"><h3>Health</h3><div class="small" style="display:flex;flex-direction:column;gap:5px"><div class="row c"><a class="l">billing-api</a><span class="grow"></span><span class="chip red">CI failing</span></div><div class="row c"><a class="l">ledger-cli</a><span class="grow"></span><span class="chip red">⚠ 2 unpushed</span><span class="chip amb">⚠ 1 uncommitted</span></div></div></div>
+            <div class="card"><h3>Quiet · 3 <span class="inp" style="width:100px;min-height:0;font-size:11px;color:var(--m)">Filter…</span></h3><div class="small" style="display:flex;flex-direction:column;gap:6px">
+              <div class="row c"><a class="l">ledger-cli</a><span class="muted">Maintenance</span><span class="grow"></span><span class="btn sm">▶ Spin up</span></div>
+              <div class="row c"><a class="l">infra</a><span class="muted">Paused</span><span class="grow"></span><span class="btn sm">▶ Spin up</span></div>
+              <div class="row c"><a class="l">practice</a><span class="muted">Discovery</span><span class="grow"></span><span class="btn sm">▶ Spin up</span></div></div></div>
+          </div>
+        </div>
+      </div>
     </div>
   </div></div></div>
 </section>
