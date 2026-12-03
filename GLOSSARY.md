@@ -1,6 +1,6 @@
 # go-build-it
 
-go-build-it is a software factory: people direct teams of AI members that build, review and release software projects, and people make every decision.
+go-build-it is a software factory: people direct teams of AI members that build, review and release software projects, and people make every decision that ships.
 
 ## Projects and work
 
@@ -76,19 +76,31 @@ Only the default name of the starter reviewer **AI member**; not a function. See
 **Question**:
 A request for input from a **Team member** to a **User**, carrying the context needed to answer it.
 
+**Review**:
+A request, from the **AI member** holding the Project Manager **Team role**, for a **User**'s attention on one thing they can open: an artifact, a **Build** or **Candidate** (opened as a **Preview**), or a **Task**'s change. It closes as approved, changes requested or dismissed; feedback with changes requested becomes **Tasks**.
+_Avoid_: rehearsal, sign-off request
+
 **Review gate**:
-A planned point in a **Project**'s roadmap where work pauses for the Project's **User** to approve. Review between people happens on the **Forge**, not at a Review gate. Only a person approves a gate; **AI members** and **Assistants** may only recommend.
+A planned point in a **Project**'s roadmap where work pauses until the Project's **User** approves its one **Review**. Review between people happens on the **Forge**, not at a Review gate. Only a person approves a gate; **AI members** and **Assistants** may only recommend.
 _Avoid_: checkpoint, milestone (for the gate itself)
 
 **Review assessment**:
 The project reviewer's written judgement of a **Task**'s change, with its evidence, prepared for the **User** who gives the verdict.
 _Avoid_: Lens review, AI review
 
-**Dress rehearsal**:
-A guided, feature-by-feature walkthrough of the application, before building (tabletop) or after it (UAT), where a **User** gives feedback on each feature.
+## Builds and releases
 
-**Option set**:
-Two or three alternative approaches to a problem, for a **User** to choose among or combine.
+**Build**:
+A runnable binary of a **Project**'s application, made from one commit and kept on the server beside the Project's clone. Builds never go to the **Forge**.
+_Avoid_: artifact (for the binary), package
+
+**Candidate**:
+A **Build** the **Team** proposes as the Project's next release.
+_Avoid_: release candidate (for anything not yet a Build), RC
+
+**Preview**:
+A **Build** running in the **Project**'s **Workspace**, at an address only its **User** can reach, for clicking through the application as it stands.
+_Avoid_: dev server, staging, demo
 
 ## Harnesses, credentials and setup
 
