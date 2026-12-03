@@ -112,7 +112,7 @@ The steps an admin takes once to get a server running for a team: its mode, **Is
 _Avoid_: setup (bare), install, provisioning
 
 **Credential vault**:
-Where a **User** keeps their **Credentials**, set once and used by every **Workspace** in their **User space**.
+Where a **User** keeps their **Credentials**, set once and used by every **Workspace** in their **User space**: harness sign-ins, API keys, and the config files of harnesses set up by files (Pi, OpenCode), whose keys stay in the vault and are named from the files.
 _Avoid_: keychain, secrets store
 
 **Sign-in**:
