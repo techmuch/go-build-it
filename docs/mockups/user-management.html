@@ -702,7 +702,7 @@ allow = [<span class="s">"view"</span>, <span class="s">"comment"</span>, <span 
 
 <!-- ================= W: SETUP WIZARD ================= -->
 <div class="take t1" id="wizard"><span class="tag" style="background:#c2410c">W · rev 15</span><h2>Personal setup: nothing to configure on your own machine</h2>
-<p>On first sign-in, the server sets up each person's Assistant with them, in the browser (FR-219–FR-225). The harness is signed in inside a terminal shown on the page; where that can't work, an API key is the fallback. The wizard can be skipped, and what's left stays visible and easy to find everywhere (FR-222, FR-228). A shared server starts in multi-user mode with <b>Per user</b> credentials; Shared is an admin option (FR-163, FR-200).</p></div>
+<p>On first sign-in, the server sets up each person's Assistant with them, in the browser (FR-219–FR-225). The harness is signed in inside a terminal shown on the page; where that can't work, an API key is the fallback. The wizard can be skipped, and what's left stays visible and easy to find everywhere (FR-222, FR-228). A shared server starts in multi-user mode with <b>Per user</b> credentials; Shared is an admin option (FR-163, FR-200). <b>Chosen 2026-12-01:</b> this stepper, over a dock on the Projects home, a scripted conversation and a board of harnesses, all four built in the real app (prototype kept on <code>prototype/personal-setup</code>).</p></div>
 
 <section class="view" id="um-W1">
   <header><span class="num">W1</span><h2>Choose a harness</h2><span class="req">FR-219</span><span class="req">FR-222</span></header>
@@ -717,7 +717,7 @@ allow = [<span class="s">"view"</span>, <span class="s">"comment"</span>, <span 
           <div class="row wrap">
             <div class="opt on grow"><span class="radio on"></span><div><b>Claude Code</b><div class="small muted">Sign in with your Claude account (Pro, Max or Team), or use an Anthropic API key.</div><div class="small" style="margin-top:4px"><span class="chip grn">signs in from the browser</span></div></div></div>
             <div class="opt grow"><span class="radio"></span><div><b>Antigravity</b><div class="small muted">Sign in with your Google account, or use an API key.</div><div class="small" style="margin-top:4px"><span class="chip amb">checking how sign-in works remotely</span></div></div></div>
-            <div class="opt grow"><span class="radio"></span><div><b>Pi</b><div class="small muted">Uses API keys for the models you choose.</div><div class="small" style="margin-top:4px"><span class="chip">API key</span></div></div></div>
+            <div class="opt grow"><span class="radio"></span><div><b>Pi</b><div class="small muted">Set up by its own files, models.json and settings.json, with your keys kept in the vault (<a class="l" href="#um-K3">K3</a>).</div><div class="small" style="margin-top:4px"><span class="chip">config files</span></div></div></div>
           </div>
           <div class="row c" style="margin-top:14px"><span class="btn">Skip for now</span><span class="small muted">You can finish this any time from the <b>Set up</b> chip at the top.</span><span class="grow"></span><span class="btn p">Continue</span></div></div>
       </div>
@@ -727,7 +727,7 @@ allow = [<span class="s">"view"</span>, <span class="s">"comment"</span>, <span 
 
 <section class="view" id="um-W2">
   <header><span class="num">W2</span><h2>Sign in, in a terminal on the page</h2><span class="req">FR-220</span><span class="req">FR-224</span></header>
-  <p class="look"><b>Look for:</b> the real Claude Code, running on the server for maria, shown on the page. go-build-it doesn't script its sign-in; it only helps: the sign-in link is also a button, and the code goes into a paste box that types it for you. It notices success by checking the harness. Only maria can see this terminal.</p>
+  <p class="look"><b>Look for:</b> the real Claude Code, running on the server for maria, shown on the page. go-build-it doesn't script its sign-in. It notices success by checking the harness. Only maria can see this terminal. <b>Superseded 2026-12-01 by <a class="l" href="#um-K2">K2</a>:</b> the terminal fills the page and is left alone, with no steps panel, link button or paste box; you type, paste and click links in the terminal itself.</p>
   <div class="scroll"><div class="frame"><div class="chrome"><i></i><i></i><i></i><span class="url">gbi.acme.internal/setup/sign-in</span></div>
   <div class="app"><aside class="side"><div class="brand"><b>gb</b>go-build-it</div><a>Projects <span class="badge n">2</span></a><a>Questions <span class="badge">2</span></a><a>Sessions</a><a>Queue</a><a>Reviews <span class="badge">1</span></a><div class="sep">Organization</div><a>Archetypes</a><a>Standards</a><a>People &amp; access</a><a>History</a><div class="sep">System</div><a>Settings</a><a>Learn</a><a>Docs</a><div class="foot">v2026.12 · gbi.acme.internal</div></aside>
     <div class="main">
@@ -1150,6 +1150,109 @@ sudo apt-get install -y runsc</div>
               <div class="row c"><a class="l">infra</a><span class="muted">Paused</span><span class="grow"></span><span class="btn sm">▶ Spin up</span></div>
               <div class="row c"><a class="l">practice</a><span class="muted">Discovery</span><span class="grow"></span><span class="btn sm">▶ Spin up</span></div></div></div>
           </div>
+        </div>
+      </div>
+    </div>
+  </div></div></div>
+</section>
+
+<div class="take t1" id="vault"><span class="tag" style="background:#7c3aed">K · rev 16</span><h2>My settings → Credentials: the Credential vault</h2>
+<p>Each User's harness credentials, in My settings. The screen is a <b>settings list</b>: a card per harness saying how it is set up, a table of its credentials, and last a table of <b>which credential each harness and model uses</b>, and who uses it. Each harness is set up <b>its own way</b>. Claude Code, Codex and Antigravity have their own sign-in, so go-build-it runs it in a real terminal and stays out of the way. Pi and OpenCode are configured by files, so they get an editor that reads those files and shows the models they offer. Chosen 2026-12-01 from three layouts built in the real app (this list, a keyring of cards, and a routing view from what runs), over three rounds (prototype kept on <span class="mono">prototype/credential-vault</span>).</p>
+</div>
+
+<section class="view" id="um-K1">
+  <header><span class="num">K1</span><h2>The settings list</h2><span class="req">FR-202</span><span class="req">FR-244</span><span class="req">FR-252</span></header>
+  <p class="look"><b>Look for:</b> each harness card says how it is set up before anything else. A broken credential shows the harness's own words and a <b>Fix</b> that opens its sign-in. A harness set up by files shows the models read from them. The last table answers which credential each harness and model uses, so a per-model key and a model the files no longer offer are both easy to see. Keys show only their last four characters; View as shows only whether each one works.</p>
+  <div class="scroll"><div class="frame"><div class="chrome"><i></i><i></i><i></i><span class="url">gbi.acme.internal/my/credentials</span></div>
+  <div class="app"><aside class="side"><div class="brand"><b>gb</b>go-build-it</div><a>Projects</a><a>Questions</a><a>Sessions</a><a>Queue</a><a>Reviews</a><div class="sep">Organization</div><a>Archetypes</a><a>Standards</a><a>History</a><div class="sep">System</div><a class="on">My settings</a><a>Learn</a><a>Docs</a><div class="foot">v2026.12.01.1</div></aside>
+    <div class="main">
+      <div class="topbar"><h1><span class="crumb">My settings / </span>Credentials</h1><span class="small muted">Your own · used by your Assistant and every Workspace</span><span class="search">Search, run a command…  ⌘K</span><span class="me"><span class="av h1">DF</span>david</span></div>
+      <div class="content"><div class="row" style="align-items:flex-start">
+        <div class="card small" style="width:160px;display:flex;flex-direction:column;gap:6px"><b style="color:var(--blue)">Credentials</b><a class="l">Assistant</a><a class="l">Harnesses &amp; models</a><a class="l">Notifications</a><a class="l">Idle spin-down</a><a class="l">Sign-in &amp; sessions</a></div>
+        <div class="grow" style="display:flex;flex-direction:column;gap:12px">
+          <div class="card"><h3>Claude Code <span class="small" style="text-transform:none;letter-spacing:0;font-weight:400">· signs in with its own /login in a terminal <span class="btn sm">&gt;_ Sign in</span> <span class="btn sm">Add API key</span></span></h3>
+            <table class="t"><tr><th>Credential</th><th>Used for</th><th>Status</th><th>Last tested</th><th></th></tr>
+              <tr><td><b>🪪 Claude Max plan</b><div class="mono muted">signed in · david@acme.com</div></td><td><span class="chip">default</span></td><td><span class="chip grn">✓ works</span></td><td class="small">2 min ago</td><td><span class="btn sm">Test</span> <span class="btn sm">&gt;_ Sign in again</span> <span class="btn sm d">Remove</span></td></tr>
+              <tr><td><b>🔑 Opus key (work account)</b><div class="mono muted">API key ••••Q7xa</div></td><td><span class="chip blue">only claude-opus-5-5</span></td><td><span class="chip grn">✓ works</span></td><td class="small">1 h ago</td><td><span class="btn sm">Test</span> <span class="btn sm">Replace key</span> <span class="btn sm d">Remove</span></td></tr></table></div>
+          <div class="card"><h3>Antigravity <span class="small" style="text-transform:none;letter-spacing:0;font-weight:400">· signs in with Google in a terminal</span></h3>
+            <table class="t"><tr><th>Credential</th><th>Used for</th><th>Status</th><th>Last tested</th><th></th></tr>
+              <tr><td><b>🪪 Google sign-in</b><div class="mono muted">signed in · david@acme.com</div></td><td><span class="chip">default</span></td><td><span class="chip red">sign-in expired</span><div class="small" style="color:var(--red)">“Your sign-in has expired. Run `antigravity login` to sign in again.”</div></td><td class="small">3 h ago</td><td><span class="btn sm">Test</span> <span class="btn sm p">&gt;_ Fix: sign in again</span> <span class="btn sm d">Remove</span></td></tr></table></div>
+          <div class="card"><h3>Pi <span class="small" style="text-transform:none;letter-spacing:0;font-weight:400">· configured by models.json and settings.json</span></h3>
+            <table class="t"><tr><th>Credential</th><th>Used for</th><th>Status</th><th>Last tested</th><th></th></tr>
+              <tr><td><b>📄 Pi config</b><div class="mono muted">models.json · settings.json · 3 models</div><div style="margin-top:4px"><span class="chip">★ moonshotai/kimi-k3</span> <span class="chip">qwen/qwen3-coder</span> <span class="chip">gpt-oss:20b</span></div></td><td><span class="chip">default</span></td><td><span class="chip grn">✓ works</span></td><td class="small">10 min ago</td><td><span class="btn sm">Test</span> <span class="btn sm">📄 Edit files</span> <span class="btn sm d">Remove</span></td></tr></table></div>
+          <div class="card"><h3>OpenCode <span class="small" style="text-transform:none;letter-spacing:0;font-weight:400">· configured by opencode.json <span class="btn sm">📄 Configure OpenCode</span></span></h3><div class="small muted">Nothing set up. 1 member uses OpenCode and cannot start.</div></div>
+          <div class="card"><h3>Which credential each harness and model uses</h3>
+            <table class="t"><tr><th>Harness · model</th><th>Credential</th><th>Used by</th></tr>
+              <tr><td>Claude Code <span class="mono muted">claude-sonnet-5-5</span></td><td>Claude Max plan</td><td class="small">Assistant, Rae (shop-web), Pat (billing-api)</td></tr>
+              <tr><td>Claude Code <span class="mono muted">claude-opus-5-5</span></td><td>Opus key (work account)</td><td class="small">Pat (shop-web)</td></tr>
+              <tr><td>Pi <span class="mono muted">moonshotai/kimi-k3</span></td><td>Pi config</td><td class="small">Kai (billing-api)</td></tr>
+              <tr><td>Antigravity <span class="mono muted">gemini-3-pro</span></td><td>Google sign-in <span class="chip red">sign-in expired</span></td><td class="small">Wren (docs-site)</td></tr>
+              <tr><td>OpenCode <span class="mono muted">z-ai/glm-5</span></td><td><span class="chip red">none</span></td><td class="small">Mo (docs-site)</td></tr></table></div>
+        </div></div>
+      </div>
+    </div>
+  </div></div></div>
+</section>
+
+<section class="view" id="um-K2">
+  <header><span class="num">K2</span><h2>Sign in: the harness's own sign-in, in a real terminal</h2><span class="req">FR-220</span><span class="req">FR-224</span></header>
+  <p class="look"><b>Look for:</b> it feels like opening a terminal. The harness's own command runs in the User's harness folder, the terminal fills the page and has the focus, and you type, paste and click its links in it. go-build-it adds only one thin line above it, and never reads or types into the terminal, so when a harness changes its sign-in nothing here has to change. When you finish, go-build-it checks the harness itself and says so. Ctrl+] leaves the terminal.</p>
+  <div class="scroll"><div class="frame"><div class="chrome"><i></i><i></i><i></i><span class="url">gbi.acme.internal/my/credentials/sign-in/claude-code</span></div>
+  <div class="app"><aside class="side"><div class="brand"><b>gb</b>go-build-it</div><a>Projects</a><a>Questions</a><a>Sessions</a><a>Queue</a><a>Reviews</a><div class="sep">Organization</div><a>Archetypes</a><a>Standards</a><a>History</a><div class="sep">System</div><a class="on">My settings</a><a>Learn</a><a>Docs</a><div class="foot">v2026.12.01.1</div></aside>
+    <div class="main">
+      <div class="topbar"><h1><span class="crumb">My settings · Credentials / </span>Sign in Claude Code</h1><span class="search">Search, run a command…  ⌘K</span><span class="me"><span class="av h1">DF</span>david</span></div>
+      <div style="background:#0e1419;color:#d5dee6;display:flex;flex-direction:column;min-height:420px">
+        <div class="row c small" style="padding:6px 14px;background:#151d24;color:#b9c6d1;gap:12px;border-bottom:1px solid #233039"><span style="width:9px;height:9px;border-radius:50%;background:#4fd08a;display:inline-block"></span><b style="color:#e3e9ee">Claude Code</b><span class="mono" style="opacity:.7">claude · ~/.claude</span><span class="grow"></span><span style="color:#4fd08a">✓ Signed in · test prompt answered</span><span class="btn sm p">Done</span><span style="opacity:.5">Ctrl+] leaves</span></div>
+        <div class="code" style="border-radius:0;background:#0e1419;flex:1;margin:0"><span class="c">david@user-space:~$</span> claude
+
+ <span style="color:#f08a5d">✻</span> Welcome to <b>Claude Code</b>
+
+ Select login method:
+
+ <span style="color:#f08a5d">❯</span> 1. <b>Claude account with subscription · Pro, Max, Team, or Enterprise</b>
+   2. <span class="c">Anthropic Console account · API usage billing</span>
+   3. <span class="c">3rd-party platform · Amazon Bedrock, Microsoft Foundry, or Vertex AI</span>
+
+ Browser didn't open? Use the url below to sign in <span class="c">(c to copy)</span>
+
+ <span class="k" style="text-decoration:underline">https://claude.ai/oauth/authorize?code=true&amp;client_id=…</span>
+
+ Paste code here if prompted &gt; abc123-…
+
+ <span style="color:#4fd08a">Login successful.</span> Press <b>Enter</b> to continue… █</div>
+      </div>
+    </div>
+  </div></div></div>
+</section>
+
+<section class="view" id="um-K3">
+  <header><span class="num">K3</span><h2>Configure: Pi and OpenCode by their own files</h2><span class="req">FR-201</span><span class="req">FR-252</span></header>
+  <p class="look"><b>Look for:</b> a file editor in the app's own theme, light or dark, with the harness's files only: <span class="mono">models.json</span> and <span class="mono">settings.json</span> for Pi, <span class="mono">opencode.json</span> for OpenCode; the harness's <span class="mono">auth.json</span> is shown locked. <b>Models Pi offers</b> is read live from the files, with each model's key, the default and which AI members use it, and it is confirmed by <span class="mono">pi --list-models</span> when you save. Keys never go in the files: they live in the vault and the file names them (<span class="mono">"$GBI_KEY_OPENROUTER"</span> for Pi, <span class="mono">"{env:GBI_KEY_OPENROUTER}"</span> for OpenCode). A key typed into a file is an error with a <b>Move key to vault</b> fix, and saving waits until it is fixed. The Terminal tab runs the harness's own login (<span class="mono">/login</span>, <span class="mono">opencode auth login</span>).</p>
+  <div class="scroll"><div class="frame"><div class="chrome"><i></i><i></i><i></i><span class="url">gbi.acme.internal/my/credentials/configure/pi</span></div>
+  <div class="app"><aside class="side"><div class="brand"><b>gb</b>go-build-it</div><a>Projects</a><a>Questions</a><a>Sessions</a><a>Queue</a><a>Reviews</a><div class="sep">Organization</div><a>Archetypes</a><a>Standards</a><a>History</a><div class="sep">System</div><a class="on">My settings</a><a>Learn</a><a>Docs</a><div class="foot">v2026.12.01.1</div></aside>
+    <div class="main">
+      <div class="topbar"><h1><span class="crumb">My settings · Credentials / </span>Pi configuration</h1><span class="search">Search, run a command…  ⌘K</span><span class="me"><span class="av h1">DF</span>david</span></div>
+      <div style="display:grid;grid-template-columns:200px 1fr;background:var(--card);min-height:470px">
+        <div style="border-right:1px solid var(--line);display:flex;flex-direction:column">
+          <div class="small muted" style="padding:10px 12px 4px;font-weight:600;letter-spacing:.06em">FILES</div>
+          <div class="small" style="padding:2px 12px"><b>▾ Pi</b> <span class="mono muted">~/.pi/agent</span></div>
+          <div class="small" style="padding:4px 12px 4px 24px;background:var(--acc-s);font-weight:600"><span style="color:var(--acc)">{ }</span> models.json ● <span style="color:var(--red);float:right">1</span></div>
+          <div class="small" style="padding:4px 12px 4px 24px"><span style="color:var(--acc)">{ }</span> settings.json</div>
+          <div class="small muted" style="padding:4px 12px 4px 24px">🔒 auth.json</div>
+          <div class="small muted" style="margin-top:auto;padding:10px 12px;border-top:1px solid var(--line);background:var(--bg)"><b style="color:var(--t)">Keys in your vault</b><div class="mono"><span style="color:var(--acc)">GBI_KEY_OPENROUTER</span> ••••a1F3</div><a class="l">+ Add a key</a></div>
+        </div>
+        <div style="display:flex;flex-direction:column">
+          <div class="row" style="background:var(--bg);border-bottom:1px solid var(--line);gap:0"><span class="small" style="padding:8px 14px;background:var(--card);border-top:2px solid var(--acc);border-right:1px solid var(--line)"><span style="color:var(--acc)">{ }</span> models.json ●</span><span class="small muted" style="padding:8px 14px;border-right:1px solid var(--line)">settings.json</span><span class="grow"></span><span class="btn sm p" style="margin:4px">Save ⌘S</span><span class="btn sm" style="margin:4px 8px 4px 0">Close</span></div>
+          <div class="mono" style="white-space:pre;padding:8px 0;line-height:19px;flex:1"><span class="muted">  8  </span>        { <span style="color:#2f6fd1">"id"</span>: <span style="color:#9a5b00">"moonshotai/kimi-k3"</span> },
+<span class="muted">  9  </span>        { <span style="color:#2f6fd1">"id"</span>: <span style="color:#9a5b00">"qwen/qwen3-coder"</span> }
+<span class="muted"> ⋯</span>
+<span class="muted"> 12  </span>    <span style="color:#2f6fd1">"gpu-box"</span>: {
+<span class="muted"> 13  </span>      <span style="color:#2f6fd1">"baseUrl"</span>: <span style="color:#9a5b00">"http://gpu-box.lan:11434/v1"</span>,
+<span style="color:var(--red)">●</span><span class="muted">15  </span>      <span style="color:#2f6fd1">"apiKey"</span>: <span style="color:#9a5b00">"sk-live-9f8a…"</span>,
+<span class="muted"> 16  </span>      <span style="color:#2f6fd1">"models"</span>: [ { <span style="color:#2f6fd1">"id"</span>: <span style="color:#9a5b00">"gpt-oss:20b"</span> } ]</div>
+          <div style="border-top:1px solid var(--line)"><div class="row small" style="background:var(--bg);border-bottom:1px solid var(--line);gap:14px;padding:6px 12px;font-weight:600;letter-spacing:.05em"><span style="border-bottom:2px solid var(--acc)">PROBLEMS <span class="chip red">1</span></span><span class="muted">MODELS PI OFFERS <span class="chip">2</span></span><span class="muted">TERMINAL</span></div>
+            <div class="small" style="padding:8px 14px"><span style="color:var(--red)">⊗</span> A key typed into models.json would be saved in plain text in your User space. Move it to your vault. <span class="muted">models.json · line 15</span> <span class="btn sm">💡 Move key to vault</span></div></div>
+          <div class="row small" style="background:var(--red);color:#fff;padding:3px 12px;gap:16px"><span>User space · david</span><span>⊗ 1 ⚠ 0</span><span class="grow"></span><span>Ln 15, Col 18</span><span>JSON</span><span>● Unsaved · ⌘S</span></div>
         </div>
       </div>
     </div>
